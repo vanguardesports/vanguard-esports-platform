@@ -2,187 +2,168 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="Vanguard Esports — More Than A Team. Независимая организация по Counter-Strike 2.">
-
-    <title>Vanguard Esports — More Than A Team</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Vanguard Esports — More Than A Team.">
+  <title>VANGUARD — More Than A Team</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
 
-    <!-- LOADER -->
-    <div id="site-loader">
-        <div class="loader-logo">V<span>.</span></div>
-        <div class="loader-line"></div>
-        <div class="loader-caption">VANGUARD ESPORTS</div>
-    </div>
+  <div class="loader" id="loader">
+    <div class="loader-logo">V<span>T</span></div>
+    <div class="loader-line"><span></span></div>
+    <div class="loader-caption">INITIALIZING VANGUARD</div>
+  </div>
 
-    <div class="site-noise"></div>
+  <div class="site-noise"></div>
 
-    <!-- HEADER -->
-    <header class="site-header">
+  <header class="header">
+    <a href="#" class="brand" aria-label="Vanguard Esports">
+      <span class="brand-symbol">V<span>T</span></span>
+      <span class="brand-name">VANGUARD<small>ESPORTS</small></span>
+    </a>
 
-        <a href="index.html" class="brand">
-            <span class="brand-mark">V<span>.</span></span>
-            <span class="brand-name">VANGUARD</span>
-        </a>
-
-        <div class="header-center">
-            <span class="header-status-dot"></span>
-            <span>ESPORTS ORGANIZATION</span>
-        </div>
-
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Открыть меню"
-            aria-expanded="false"
-            aria-controls="fullscreenMenu"
-        >
-            <span></span>
-            <span></span>
-        </button>
-
-    </header>
-
-    <!-- NAVIGATION -->
-    <nav
-        class="fullscreen-menu"
-        id="fullscreenMenu"
-        aria-hidden="true"
-    >
-
-        <div class="menu-top">
-            <span>VANGUARD ESPORTS</span>
-            <span>НАВИГАЦИЯ / 001</span>
-        </div>
-
-        <div class="menu-links">
-            <a href="index.html"><span>01</span>Главная</a>
-            <a href="organization.html"><span>02</span>Организация</a>
-            <a href="teams.html"><span>03</span>Составы</a>
-            <a href="players.html"><span>04</span>Игроки</a>
-            <a href="matches.html"><span>05</span>Матчи</a>
-            <a href="statistics.html"><span>06</span>Статистика</a>
-            <a href="tournaments.html"><span>07</span>Турниры</a>
-            <a href="news.html"><span>08</span>Новости</a>
-            <a href="recruitment.html"><span>09</span>Набор</a>
-            <a href="contacts.html"><span>10</span>Контакты</a>
-        </div>
-
-        <div class="menu-bottom">
-            <span>MORE THAN A TEAM.</span>
-            <span>VANGUARD © 2026</span>
-        </div>
-
+    <nav class="navigation">
+      <a href="#about">ABOUT</a>
+      <a href="#teams">TEAMS</a>
+      <a href="#matches">MATCHES</a>
+      <a href="#news">NEWS</a>
     </nav>
 
-    <main>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
 
-        <!-- HERO -->
-        <section class="hero">
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-background">
+        <div class="hero-grid"></div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-core">VT</div>
+      </div>
 
-            <div class="hero-background">
-                <div class="hero-grid"></div>
-                <div class="hero-orbit hero-orbit-one"></div>
-                <div class="hero-orbit hero-orbit-two"></div>
-                <div class="hero-glow"></div>
-            </div>
+      <div class="hero-content">
+        <div class="hero-overline">
+          <span class="status-dot"></span>
+          INDEPENDENT ESPORTS ORGANIZATION
+        </div>
 
-            <div class="hero-content">
+        <h1>
+          MORE THAN<br>
+          <span>A TEAM.</span>
+        </h1>
 
-                <div class="hero-eyebrow">
-                    <span class="hero-line"></span>
-                    <span>INDEPENDENT ESPORTS ORGANIZATION</span>
-                </div>
+        <div class="hero-bottom">
+          <p>WE ARE VANGUARD.</p>
+          <a href="#about" class="hero-link">
+            DISCOVER THE ORGANIZATION
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
 
-                <h1 class="hero-title">
-                    MORE THAN
-                    <span>A <span class="hero-title-outline">TEAM.</span></span>
-                </h1>
+      <div class="hero-index">01 / 05</div>
+      <div class="hero-side-label">VANGUARD ESPORTS — EST. 2026</div>
+      <div class="scroll-indicator">
+        <span></span>
+        SCROLL TO EXPLORE
+      </div>
+    </section>
 
-                <div class="hero-bottom">
+    <section class="intro section" id="about">
+      <div class="section-label">01 — WHO WE ARE</div>
+      <div class="intro-content">
+        <p class="eyebrow">MORE THAN A TEAM</p>
+        <h2>BUILT TO<br><span>MOVE FORWARD.</span></h2>
+        <p class="intro-description">
+          An independent esports organization.
+          One vision. One direction. No limits.
+        </p>
+      </div>
+    </section>
 
-                    <div class="hero-description">
-                        <p>
-                            Мы создаём собственную историю.
-                            Через дисциплину, амбиции и командную работу.
-                        </p>
-                    </div>
+    <section class="teams section" id="teams">
+      <div class="section-heading">
+        <div class="section-label">02 — OUR STRUCTURE</div>
+        <h2>THE <span>ROSTERS.</span></h2>
+      </div>
 
-                    <a href="teams.html" class="hero-button">
-                        <span>НАШИ СОСТАВЫ</span>
-                        <span class="button-arrow">↗</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-index">
-                <span>01</span>
-                <span class="hero-index-line"></span>
-                <span>VANGUARD</span>
-            </div>
-
-            <div class="hero-scroll">
-                <span>SCROLL TO EXPLORE</span>
-                <span class="scroll-line"></span>
-            </div>
-
-        </section>
-
-        <!-- INTRODUCTION -->
-        <section class="intro-section">
-
-            <div class="section-label">
-                <span>01 / WHO WE ARE</span>
-                <span>VANGUARD ESPORTS</span>
-            </div>
-
-            <div class="intro-content">
-
-                <h2 class="intro-heading">
-                    <span class="intro-heading-line">НЕ ПРОСТО</span>
-                    <span class="intro-heading-line">КОМАНДА.</span>
-                    <span class="intro-heading-subtitle">ЦЕЛАЯ СИСТЕМА.</span>
-                </h2>
-
-                <p>
-                    Vanguard Esports — независимая организация,
-                    объединяющая игроков, специалистов и людей,
-                    которые стремятся к большему.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <a href="index.html" class="footer-brand">
-            VANGUARD<span>.</span>
+      <div class="team-grid">
+        <a href="#" class="team-card">
+          <span class="team-number">01</span>
+          <span class="team-name">MAIN</span>
+          <span class="team-caption">THE FIRST LINE</span>
+          <span class="team-arrow">↗</span>
         </a>
 
-        <span>MORE THAN A TEAM.</span>
-        <span>© 2026 VANGUARD ESPORTS</span>
+        <a href="#" class="team-card">
+          <span class="team-number">02</span>
+          <span class="team-name">ACADEMY</span>
+          <span class="team-caption">THE NEXT GENERATION</span>
+          <span class="team-arrow">↗</span>
+        </a>
 
-    </footer>
+        <a href="#" class="team-card">
+          <span class="team-number">03</span>
+          <span class="team-name">JUNIOR</span>
+          <span class="team-caption">THE BEGINNING</span>
+          <span class="team-arrow">↗</span>
+        </a>
+      </div>
+    </section>
 
-    <script src="assets/js/main.js"></script>
+    <section class="matches section" id="matches">
+      <div class="section-heading">
+        <div class="section-label">03 — COMPETITIVE</div>
+        <h2>THE <span>ARENA.</span></h2>
+      </div>
+      <div class="empty-state">
+        <span class="empty-mark">VT</span>
+        <p>MATCH CENTER</p>
+        <span>COMING SOON</span>
+      </div>
+    </section>
 
+    <section class="news section" id="news">
+      <div class="section-heading">
+        <div class="section-label">04 — LATEST UPDATES</div>
+        <h2>THE <span>CHRONICLE.</span></h2>
+      </div>
+      <div class="empty-state">
+        <span class="empty-mark">04</span>
+        <p>VANGUARD NEWS</p>
+        <span>COMING SOON</span>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <div class="final-mark">VT</div>
+      <p>THIS IS NOT THE END.</p>
+      <h2>WE MOVE<br>FORWARD.</h2>
+      <a href="https://t.me/vanguard_esports" target="_blank" rel="noopener">
+        JOIN THE COMMUNITY ↗
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="footer-brand">VANGUARD<span>®</span></a>
+    <p>MORE THAN A TEAM.</p>
+    <span>© 2026 VANGUARD ESPORTS</span>
+  </footer>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">ABOUT</a>
+    <a href="#teams">TEAMS</a>
+    <a href="#matches">MATCHES</a>
+    <a href="#news">NEWS</a>
+  </div>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
