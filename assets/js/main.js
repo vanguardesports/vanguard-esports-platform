@@ -1,87 +1,134 @@
 
-document.addEventListener('DOMContentLoaded', () => {
-  // LOADER
-  const loader = document.getElementById('loader');
+document.addEventListener("DOMContentLoaded", () => {
+    const preloader = document.getElementById("preloader");
+    const particlesContainer = document.getElementById("particles");
 
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      loader?.classList.add('hidden');
-    }, 900);
-  });
+    const menuButton = document.getElementById("menuButton");
+    const menuOverlay = document.getElementById("menuOverlay");
 
-  // MOBILE MENU
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const menuLinks = mobileMenu?.querySelectorAll('a');
+    const navigationTrack = document.getElementById("navigationTrack");
+    const scrollLeft = document.getElementById("scrollLeft");
+    const scrollRight = document.getElementById("scrollRight");
 
-  function closeMenu() {
-    menuToggle?.classList.remove('active');
-    mobileMenu?.classList.remove('active');
-    document.body.style.overflow = '';
-    menuToggle?.setAttribute('aria-label', 'Открыть меню');
-  }
+    // PRELOADER
+    const hidePreloader = () => {
+        if (preloader) {
+            preloader.classList.add("loaded");
+        }
+    };
 
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = mobileMenu?.classList.toggle('active');
+    window.addEventListener("load", hidePreloader);
+    setTimeout(hidePreloader, 1800);
 
-    menuToggle.classList.toggle('active', Boolean(isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    menuToggle.setAttribute(
-      'aria-label',
-      isOpen ? 'Закрыть меню' : 'Открыть меню'
-    );
-  });
+    // BACKGROUND PARTICLES
+    if (particlesContainer) {
+        const particleCount = 45;
 
-  menuLinks?.forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("span");
 
-  // SCROLL REVEAL
-  const revealElements = document.querySelectorAll(
-    '.intro, .section-heading, .team-card, .empty-state, .final-section'
-  );
+            particle.className = "particle";
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${5 + Math.random() * 10}s`;
+            particle.style.animationDelay = `${Math.random() * -12}s`;
+            particle.style.opacity = `${0.15 + Math.random() * 0.55}`;
 
-  revealElements.forEach(element => {
-    element.classList.add('reveal');
-  });
+            particlesContainer.appendChild(particle);
+        }
+    }
 
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
+    // MOBILE MENU
+    if (menuButton && menuOverlay) {
+        const toggleMenu = () => {
+            const isActive = menuButton.classList.toggle("active");
 
-  revealElements.forEach(element => observer.observe(element));
+            menuOverlay.classList.toggle("active", isActive);
+            document.body.classList.toggle("menu-open", isActive);
 
-  // HERO PARALLAX
-  const hero = document.querySelector('.hero');
-  const heroCore = document.querySelector('.hero-core');
+            menuButton.setAttribute("aria-expanded", String(isActive));
+            menuButton.setAttribute(
+                "aria-label",
+                isActive ? "Close menu" : "Open menu"
+            );
+        };
 
-  if (hero && heroCore && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('mousemove', event => {
-      const rect = hero.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const closeMenu = () => {
+            menuButton.classList.remove("active");
+            menuOverlay.classList.remove("active");
+            document.body.classList.remove("menu-open");
 
-      heroCore.style.marginLeft = `${x * -25}px`;
-      heroCore.style.marginTop = `${y * -25}px`;
-    });
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open menu");
+        };
 
-    hero.addEventListener('mouseleave', () => {
-      heroCore.style.marginLeft = '0';
-      heroCore.style.marginTop = '0';
-    });
-  }
+        menuButton.addEventListener("click", toggleMenu);
 
-  // CURRENT YEAR
-  const year = document.querySelector('.footer > span');
+        menuOverlay.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+        });
 
-  if (year) {
-    year.textContent = `© ${new Date().getFullYear()} VANGUARD ESPORTS`;
-  }
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+    }
+
+    // HORIZONTAL NAVIGATION
+    if (navigationTrack) {
+        const getScrollAmount = () => navigationTrack.clientWidth * 0.75;
+
+        if (scrollLeft) {
+            scrollLeft.addEventListener("click", () => {
+                navigationTrack.scrollBy({
+                    left: -getScrollAmount(),
+                    behavior: "smooth"
+                });
+            });
+        }
+
+        if (scrollRight) {
+            scrollRight.addEventListener("click", () => {
+                navigationTrack.scrollBy({
+                    left: getScrollAmount(),
+                    behavior: "smooth"
+                });
+            });
+        }
+
+        // Mouse wheel horizontal scrolling
+        navigationTrack.addEventListener("wheel", (event) => {
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                event.preventDefault();
+
+                navigationTrack.scrollBy({
+                    left: event.deltaY,
+                    behavior: "auto"
+                });
+            }
+        }, { passive: false });
+    }
+
+    // HERO PARALLAX
+    const heroDecoration = document.querySelector(".hero-decoration");
+
+    if (heroDecoration && window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener("mousemove", (event) => {
+            const x = (event.clientX / window.innerWidth - 0.5) * 12;
+            const y = (event.clientY / window.innerHeight - 0.5) * 12;
+
+            heroDecoration.style.transform =
+                `translate(${x}px, ${y}px)`;
+        });
+    }
+
+    // FOOTER YEAR
+    const yearElement = document.getElementById("currentYear");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    console.log("VANGUARD // SYSTEM ONLINE");
 });
