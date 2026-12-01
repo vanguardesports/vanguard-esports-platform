@@ -1,71 +1,87 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const body = document.body;
-    const loader = document.getElementById("site-loader");
-    const menuToggle = document.getElementById("menuToggle");
-    const fullscreenMenu = document.getElementById("fullscreenMenu");
-    const menuLinks = fullscreenMenu
-        ? fullscreenMenu.querySelectorAll("a")
-        : [];
+document.addEventListener('DOMContentLoaded', () => {
+  // LOADER
+  const loader = document.getElementById('loader');
 
-    // Загрузка сайта
-    const hideLoader = () => {
-        if (loader) {
-            loader.classList.add("loaded");
-        }
-    };
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader?.classList.add('hidden');
+    }, 900);
+  });
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        hideLoader();
-    } else {
-        window.addEventListener("load", () => {
-            setTimeout(hideLoader, 350);
-        }, { once: true });
+  // MOBILE MENU
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuLinks = mobileMenu?.querySelectorAll('a');
 
-        // Защита от слишком долгой загрузки
-        setTimeout(hideLoader, 2500);
-    }
+  function closeMenu() {
+    menuToggle?.classList.remove('active');
+    mobileMenu?.classList.remove('active');
+    document.body.style.overflow = '';
+    menuToggle?.setAttribute('aria-label', 'Открыть меню');
+  }
 
-    // Открытие и закрытие меню
-    const closeMenu = () => {
-        if (!menuToggle || !fullscreenMenu) return;
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('active');
 
-        menuToggle.classList.remove("active");
-        fullscreenMenu.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        fullscreenMenu.setAttribute("aria-hidden", "true");
-        body.classList.remove("menu-open");
-    };
+    menuToggle.classList.toggle('active', Boolean(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Закрыть меню' : 'Открыть меню'
+    );
+  });
 
-    const openMenu = () => {
-        if (!menuToggle || !fullscreenMenu) return;
+  menuLinks?.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
 
-        menuToggle.classList.add("active");
-        fullscreenMenu.classList.add("active");
-        menuToggle.setAttribute("aria-expanded", "true");
-        fullscreenMenu.setAttribute("aria-hidden", "false");
-        body.classList.add("menu-open");
-    };
+  // SCROLL REVEAL
+  const revealElements = document.querySelectorAll(
+    '.intro, .section-heading, .team-card, .empty-state, .final-section'
+  );
 
-    if (menuToggle && fullscreenMenu) {
-        menuToggle.addEventListener("click", () => {
-            const isOpen = fullscreenMenu.classList.contains("active");
+  revealElements.forEach(element => {
+    element.classList.add('reveal');
+  });
 
-            if (isOpen) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        });
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
 
-        menuLinks.forEach((link) => {
-            link.addEventListener("click", closeMenu);
-        });
+  revealElements.forEach(element => observer.observe(element));
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                closeMenu();
-            }
-        });
-    }
+  // HERO PARALLAX
+  const hero = document.querySelector('.hero');
+  const heroCore = document.querySelector('.hero-core');
+
+  if (hero && heroCore && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      heroCore.style.marginLeft = `${x * -25}px`;
+      heroCore.style.marginTop = `${y * -25}px`;
+    });
+
+    hero.addEventListener('mouseleave', () => {
+      heroCore.style.marginLeft = '0';
+      heroCore.style.marginTop = '0';
+    });
+  }
+
+  // CURRENT YEAR
+  const year = document.querySelector('.footer > span');
+
+  if (year) {
+    year.textContent = `© ${new Date().getFullYear()} VANGUARD ESPORTS`;
+  }
 });
