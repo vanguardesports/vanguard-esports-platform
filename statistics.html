@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050505">
-  <title>СТАТИСТИКА — VANGUARD ESPORTS</title>
+
+  <title>STATISTICS — VANGUARD ESPORTS</title>
   <meta name="description" content="Матчи, турниры и статистика игроков Vanguard Esports.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +15,256 @@
 
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/statistics.css">
+
+  <style>
+    /* INTRO */
+
+    .stats-intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #050505;
+      color: #fff;
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+
+    .stats-intro-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .stats-intro-screen::after {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 70px rgba(255,255,255,.015),
+        0 0 0 140px rgba(255,255,255,.01);
+      animation: introRotate 30s linear infinite;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      width: min(900px, 90%);
+      text-align: center;
+      animation: introAppear 1.2s ease both;
+    }
+
+    .intro-code {
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 5px;
+      margin-bottom: 35px;
+    }
+
+    .intro-logo {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.65);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -5px;
+      animation: logoPulse 2.5s ease-in-out infinite;
+    }
+
+    .intro-logo span {
+      color: #777;
+    }
+
+    .intro-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(58px, 12vw, 125px);
+      line-height: .9;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .intro-title span {
+      color: #777;
+    }
+
+    .intro-subtitle {
+      margin-top: 20px;
+      color: #999;
+      font-size: 11px;
+      letter-spacing: 5px;
+    }
+
+    .intro-line {
+      width: min(280px, 70%);
+      height: 1px;
+      margin: 40px auto;
+      background: rgba(255,255,255,.15);
+      overflow: hidden;
+    }
+
+    .intro-line span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      transform: translateX(-100%);
+      animation: introLoading 2s ease forwards;
+    }
+
+    .intro-enter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      min-width: 230px;
+      padding: 18px 25px;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+    }
+
+    .intro-enter:hover {
+      background: #fff;
+      color: #050505;
+      border-color: #fff;
+    }
+
+    .intro-enter span {
+      font-size: 18px;
+    }
+
+    .intro-bottom {
+      position: absolute;
+      z-index: 2;
+      left: 5%;
+      right: 5%;
+      bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      color: #666;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .stats-intro-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .stats-page-content {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+    }
+
+    body.stats-entered .stats-page-content {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @keyframes introAppear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes introLoading {
+      to { transform: translateX(0); }
+    }
+
+    @keyframes introRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes logoPulse {
+      50% { box-shadow: 0 0 35px rgba(255,255,255,.12); }
+    }
+
+    @media (max-width: 600px) {
+      .intro-bottom {
+        font-size: 7px;
+        letter-spacing: 1px;
+      }
+
+      .intro-code {
+        letter-spacing: 3px;
+      }
+
+      .intro-subtitle {
+        letter-spacing: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stats-intro-screen *,
+      .stats-intro-screen::after {
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body class="statistics-page">
+
+  <!-- ANIMATED INTRO -->
+
+  <div class="stats-intro-screen" id="statsIntro">
+
+    <div class="intro-content">
+
+      <div class="intro-code">VANGUARD ESPORTS / EST. 2026</div>
+
+      <div class="intro-logo">V<span>T</span></div>
+
+      <h1 class="intro-title">
+        VANGUARD<span>.</span>
+      </h1>
+
+      <div class="intro-subtitle">
+        COMPETITIVE STATISTICS
+      </div>
+
+      <div class="intro-line">
+        <span></span>
+      </div>
+
+      <button class="intro-enter" id="introEnter">
+        ВОЙТИ В БАЗУ ДАННЫХ
+        <span>↗</span>
+      </button>
+
+    </div>
+
+    <div class="intro-bottom">
+      <span>VT / PERFORMANCE DATABASE</span>
+      <span>OFFICIAL DATA CENTER</span>
+    </div>
+
+  </div>
+
+  <!-- BACKGROUND -->
 
   <div class="background-scene">
     <div class="scene-gradient"></div>
@@ -28,215 +276,219 @@
     <div class="scene-particles" id="particles"></div>
   </div>
 
-  <div class="page-shell">
+  <div class="stats-page-content">
 
-    <header class="topbar">
+    <div class="page-shell">
 
-      <a href="index.html" class="brand">
-        <span class="brand-logo">V<span>T</span></span>
-        <span class="brand-text">
-          VANGUARD
-          <small>КИБЕРСПОРТИВНАЯ ОРГАНИЗАЦИЯ</small>
-        </span>
-      </a>
+      <header class="topbar">
 
-      <div class="topbar-center">
-        <span class="online-indicator"></span>
-        <span>VANGUARD / PERFORMANCE DATABASE</span>
-      </div>
+        <a href="index.html" class="brand">
+          <span class="brand-logo">V<span>T</span></span>
+          <span class="brand-text">
+            VANGUARD
+            <small>КИБЕРСПОРТИВНАЯ ОРГАНИЗАЦИЯ</small>
+          </span>
+        </a>
 
-      <button class="menu-button" id="menuButton" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-      </button>
+        <div class="topbar-center">
+          <span class="online-indicator"></span>
+          <span>VANGUARD / PERFORMANCE DATABASE</span>
+        </div>
 
-    </header>
-
-    <main class="stats-main">
-
-      <div class="stats-heading">
-
-        <div class="stats-kicker">
+        <button class="menu-button" id="menuButton" aria-label="Открыть меню">
           <span></span>
-          VANGUARD ESPORTS / DATA CENTER
-        </div>
+          <span></span>
+        </button>
 
-        <div class="stats-heading-row">
+      </header>
 
-          <div>
-            <p class="stats-overline">ОФИЦИАЛЬНАЯ БАЗА РЕЗУЛЬТАТОВ</p>
-            <h1>СТАТИСТИКА<span>.</span></h1>
+      <main class="stats-main">
+
+        <div class="stats-heading">
+
+          <div class="stats-kicker">
+            <span></span>
+            VANGUARD ESPORTS / DATA CENTER
           </div>
 
-          <div class="stats-index">
-            VT / DATA
-            <br>
-            <strong>001—026</strong>
+          <div class="stats-heading-row">
+
+            <div>
+              <p class="stats-overline">ОФИЦИАЛЬНАЯ БАЗА РЕЗУЛЬТАТОВ</p>
+              <h1>СТАТИСТИКА<span>.</span></h1>
+            </div>
+
+            <div class="stats-index">
+              VT / DATA
+              <br>
+              <strong>001—026</strong>
+            </div>
+
           </div>
 
+          <p class="stats-intro">
+            Матчи. Турниры. Игроки. История выступлений Vanguard.
+          </p>
+
         </div>
 
-        <p class="stats-intro">
-          Матчи. Турниры. Игроки. История выступлений Vanguard.
-        </p>
+        <!-- MAIN MENU -->
 
-      </div>
+        <section id="stats-home" class="stats-view active">
 
-      <!-- ГЛАВНОЕ МЕНЮ -->
-
-      <section id="stats-home" class="stats-view active">
-
-        <div class="stats-section-title">
-          <div>
-            <span class="section-eyebrow">ВЫБЕРИТЕ НАПРАВЛЕНИЕ</span>
-            <h2>ЧТО ВЫ <span>ИЩЕТЕ?</span></h2>
+          <div class="stats-section-title">
+            <div>
+              <span class="section-eyebrow">ВЫБЕРИТЕ НАПРАВЛЕНИЕ</span>
+              <h2>ЧТО ВЫ <span>ИЩЕТЕ?</span></h2>
+            </div>
           </div>
-        </div>
 
-        <div class="stats-entry-grid">
+          <div class="stats-entry-grid">
 
-          <button class="stats-entry entry-team" data-open="teams">
-            <span class="entry-number">01 / ROSTERS</span>
-            <span class="entry-symbol">05</span>
-            <span class="entry-title">СОСТАВЫ</span>
-            <span class="entry-desc">СТАТИСТИКА КАЖДОЙ КОМАНДЫ</span>
-            <span class="entry-arrow">↗</span>
-          </button>
+            <button class="stats-entry entry-team" data-open="teams">
+              <span class="entry-number">01 / ROSTERS</span>
+              <span class="entry-symbol">05</span>
+              <span class="entry-title">СОСТАВЫ</span>
+              <span class="entry-desc">СТАТИСТИКА КАЖДОЙ КОМАНДЫ</span>
+              <span class="entry-arrow">↗</span>
+            </button>
 
-          <button class="stats-entry entry-overall" data-open="overall">
-            <span class="entry-number">02 / ORGANIZATION</span>
-            <span class="entry-symbol">VT</span>
-            <span class="entry-title">ОБЩАЯ</span>
-            <span class="entry-desc">ПОКАЗАТЕЛИ ВСЕЙ ОРГАНИЗАЦИИ</span>
-            <span class="entry-arrow">↗</span>
-          </button>
+            <button class="stats-entry entry-overall" data-open="overall">
+              <span class="entry-number">02 / ORGANIZATION</span>
+              <span class="entry-symbol">VT</span>
+              <span class="entry-title">ОБЩАЯ</span>
+              <span class="entry-desc">ПОКАЗАТЕЛИ ВСЕЙ ОРГАНИЗАЦИИ</span>
+              <span class="entry-arrow">↗</span>
+            </button>
 
-          <button class="stats-entry entry-players" data-open="players">
-            <span class="entry-number">03 / PLAYERS</span>
-            <span class="entry-symbol">K/D</span>
-            <span class="entry-title">ИГРОКИ</span>
-            <span class="entry-desc">ЛИЧНАЯ СТАТИСТИКА И ПРОФИЛИ</span>
-            <span class="entry-arrow">↗</span>
-          </button>
+            <button class="stats-entry entry-players" data-open="players">
+              <span class="entry-number">03 / PLAYERS</span>
+              <span class="entry-symbol">K/D</span>
+              <span class="entry-title">ИГРОКИ</span>
+              <span class="entry-desc">ЛИЧНАЯ СТАТИСТИКА И ПРОФИЛИ</span>
+              <span class="entry-arrow">↗</span>
+            </button>
 
-        </div>
-
-        <div class="stats-home-foot">
-          <span>VANGUARD COMPETITIVE RECORDS</span>
-          <span>ДАННЫЕ ПО МАТЧАМ ДОПОЛНЯЮТСЯ</span>
-        </div>
-
-      </section>
-
-      <!-- ВЫБОР СОСТАВА -->
-
-      <section id="stats-teams" class="stats-view">
-
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
-          <span class="toolbar-label">РАЗДЕЛ / СОСТАВЫ</span>
-        </div>
-
-        <div class="stats-section-title">
-          <div>
-            <span class="section-eyebrow">TEAM DATABASE</span>
-            <h2>ВЫБЕРИТЕ <span>СОСТАВ.</span></h2>
           </div>
-        </div>
 
-        <div id="team-list" class="team-select-grid"></div>
+          <div class="stats-home-foot">
+            <span>VANGUARD COMPETITIVE RECORDS</span>
+            <span>ДАННЫЕ ПО МАТЧАМ ДОПОЛНЯЮТСЯ</span>
+          </div>
 
-      </section>
+        </section>
 
-      <!-- СТАТИСТИКА СОСТАВА -->
+        <!-- TEAM SELECTION -->
 
-      <section id="stats-team" class="stats-view">
+        <section id="stats-teams" class="stats-view">
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="teams">← <span>К СОСТАВАМ</span></button>
-          <span class="toolbar-label" id="team-status-label">TEAM OVERVIEW</span>
-        </div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
+            <span class="toolbar-label">РАЗДЕЛ / СОСТАВЫ</span>
+          </div>
 
-        <div id="team-detail"></div>
+          <div class="stats-section-title">
+            <div>
+              <span class="section-eyebrow">TEAM DATABASE</span>
+              <h2>ВЫБЕРИТЕ <span>СОСТАВ.</span></h2>
+            </div>
+          </div>
 
-      </section>
+          <div id="team-list" class="team-select-grid"></div>
 
-      <!-- ТУРНИР -->
+        </section>
 
-      <section id="stats-tournament" class="stats-view">
+        <!-- TEAM DETAILS -->
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="team">← <span>К СОСТАВУ</span></button>
-          <span class="toolbar-label">TOURNAMENT / MATCH HISTORY</span>
-        </div>
+        <section id="stats-team" class="stats-view">
 
-        <div id="tournament-detail"></div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="teams">← <span>К СОСТАВАМ</span></button>
+            <span class="toolbar-label" id="team-status-label">TEAM OVERVIEW</span>
+          </div>
 
-      </section>
+          <div id="team-detail"></div>
 
-      <!-- МАТЧ -->
+        </section>
 
-      <section id="stats-match" class="stats-view">
+        <!-- TOURNAMENT -->
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="tournament">← <span>К ТУРНИРУ</span></button>
-          <span class="toolbar-label">MATCH REPORT / MAP PERFORMANCE</span>
-        </div>
+        <section id="stats-tournament" class="stats-view">
 
-        <div id="match-detail"></div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="team">← <span>К СОСТАВУ</span></button>
+            <span class="toolbar-label">TOURNAMENT / MATCH HISTORY</span>
+          </div>
 
-      </section>
+          <div id="tournament-detail"></div>
 
-      <!-- ОБЩАЯ СТАТИСТИКА -->
+        </section>
 
-      <section id="stats-overall" class="stats-view">
+        <!-- MATCH -->
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
-          <span class="toolbar-label">ORGANIZATION / OVERVIEW</span>
-        </div>
+        <section id="stats-match" class="stats-view">
 
-        <div id="overall-detail"></div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="tournament">← <span>К ТУРНИРУ</span></button>
+            <span class="toolbar-label">MATCH REPORT / MAP PERFORMANCE</span>
+          </div>
 
-      </section>
+          <div id="match-detail"></div>
 
-      <!-- ИГРОКИ -->
+        </section>
 
-      <section id="stats-players" class="stats-view">
+        <!-- OVERALL -->
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
-          <span class="toolbar-label">PLAYER DATABASE</span>
-        </div>
+        <section id="stats-overall" class="stats-view">
 
-        <div id="players-detail"></div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
+            <span class="toolbar-label">ORGANIZATION / OVERVIEW</span>
+          </div>
 
-      </section>
+          <div id="overall-detail"></div>
 
-      <!-- ПРОФИЛЬ ИГРОКА -->
+        </section>
 
-      <section id="stats-player" class="stats-view">
+        <!-- PLAYERS -->
 
-        <div class="stats-toolbar">
-          <button class="back-button" data-back="players">← <span>К ИГРОКАМ</span></button>
-          <span class="toolbar-label">PLAYER PERFORMANCE</span>
-        </div>
+        <section id="stats-players" class="stats-view">
 
-        <div id="player-detail"></div>
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="home">← <span>НАЗАД</span></button>
+            <span class="toolbar-label">PLAYER DATABASE</span>
+          </div>
 
-      </section>
+          <div id="players-detail"></div>
 
-    </main>
+        </section>
 
-    <footer class="footer stats-footer">
-      <a href="index.html" class="footer-logo">VANGUARD<span>®</span></a>
-      <span>БОЛЬШЕ, ЧЕМ КОМАНДА.</span>
-      <span>© 2026 VANGUARD ESPORTS</span>
-    </footer>
+        <!-- PLAYER PROFILE -->
+
+        <section id="stats-player" class="stats-view">
+
+          <div class="stats-toolbar">
+            <button class="back-button" data-back="players">← <span>К ИГРОКАМ</span></button>
+            <span class="toolbar-label">PLAYER PERFORMANCE</span>
+          </div>
+
+          <div id="player-detail"></div>
+
+        </section>
+
+      </main>
+
+      <footer class="footer stats-footer">
+        <a href="index.html" class="footer-logo">VANGUARD<span>®</span></a>
+        <span>БОЛЬШЕ, ЧЕМ КОМАНДА.</span>
+        <span>© 2026 VANGUARD ESPORTS</span>
+      </footer>
+
+    </div>
 
   </div>
 
-  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <!-- MOBILE MENU -->
 
   <div class="menu-overlay" id="menuOverlay">
 
@@ -257,12 +509,27 @@
 
   </div>
 
+  <!-- INTRO INTERACTION -->
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const intro = document.getElementById("statsIntro");
+      const enterButton = document.getElementById("introEnter");
+
+      if (!intro || !enterButton) return;
+
+      enterButton.addEventListener("click", () => {
+        document.body.classList.add("stats-entered");
+        intro.classList.add("is-hidden");
+      });
+    });
+  </script>
+
+  <!-- MAIN SCRIPTS: DO NOT DUPLICATE -->
+
   <script src="assets/js/main.js"></script>
   <script src="assets/js/statistics-data.js"></script>
   <script src="assets/js/statistics.js"></script>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/statistics-data.js"></script>
-<script src="assets/js/statistics.js"></script>
 </body>
 </html>
