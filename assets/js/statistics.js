@@ -1,3 +1,4 @@
+
 /* =========================================
    VANGUARD ESPORTS
    STATISTICS ENGINE
@@ -17,7 +18,7 @@
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
     const state = {
-        view: "home",
+        view: "teams",
         team: null,
         tournament: null,
         match: null,
@@ -152,6 +153,10 @@
         };
     };
 
+    /* =====================================
+       VIEW NAVIGATION
+    ===================================== */
+
     const showView = name => {
         if (!views.includes(name)) return;
 
@@ -171,30 +176,57 @@
         });
     };
 
-    const backTo = name => {
-        showView(name);
-    };
+    const backTo = name => showView(name);
 
     /* =====================================
-       NAVIGATION
+       TEAM SELECTION
     ===================================== */
 
     function renderTeams() {
         const container = $("#team-list");
         if (!container) return;
 
-        container.innerHTML = Object.values(DB.teams).map(team => {
+        const teams = Object.values(DB.teams);
+
+        container.innerHTML = teams.map((team, index) => {
             const matches = getTeamMatches(team.id);
             const totals = getTeamTotals(matches);
 
+            const roster = team.roster || [];
+
             return `
-                <button class="stats-team-card" data-team="${escapeHTML(team.id)}">
-                    <span>VANGUARD ESPORTS / ROSTER</span>
-                    <h3>${escapeHTML(team.name)}</h3>
-                    <span>
-                        ${totals.matches} МАТЧЕЙ
-                        · ${totals.wins} ПОБЕД
+                <button
+                    class="stats-team-card"
+                    data-team="${escapeHTML(team.id)}"
+                    type="button"
+                >
+                    <span class="stats-team-card-index">
+                        0${index + 1} / VANGUARD ESPORTS
                     </span>
+
+                    <div class="stats-team-card-content">
+                        <span class="stats-team-card-label">
+                            OFFICIAL ROSTER
+                        </span>
+
+                        <h3>${escapeHTML(team.name)}</h3>
+
+                        <div class="stats-team-card-roster">
+                            ${roster.map(name => `
+                                <span>${escapeHTML(name)}</span>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="stats-team-card-footer">
+                        <span>
+                            ${totals.matches} МАТЧЕЙ
+                            <span>·</span>
+                            ${totals.wins} ПОБЕД
+                        </span>
+
+                        <span class="stats-team-card-arrow">↗</span>
+                    </div>
                 </button>
             `;
         }).join("");
@@ -230,8 +262,14 @@
 
         container.innerHTML = `
             <div class="stats-heading">
-                <span class="stats-eyebrow">TEAM PERFORMANCE / DATABASE</span>
-                <h1 class="stats-title">${escapeHTML(team.name)}</h1>
+                <span class="stats-eyebrow">
+                    TEAM PERFORMANCE / DATABASE
+                </span>
+
+                <h1 class="stats-title">
+                    ${escapeHTML(team.name)}
+                </h1>
+
                 <p class="stats-description">
                     Официальные результаты, турниры и индивидуальные показатели состава
                 </p>
@@ -258,9 +296,11 @@
                                 <button
                                     class="stats-tournament-card"
                                     data-tournament="${escapeHTML(name)}"
+                                    type="button"
                                 >
                                     <div>
                                         <h3>${escapeHTML(name)}</h3>
+
                                         <p>
                                             ${tournamentMatches.length} МАТЧЕЙ
                                             · ${getWinCount(tournamentMatches)} ПОБЕД
@@ -271,16 +311,22 @@
                                 </button>
                             `;
                         }).join("")
-                        : emptyState("НЕТ ТУРНИРОВ", "Данные этого состава пока не добавлены.")
+                        : emptyState(
+                            "НЕТ ТУРНИРОВ",
+                            "Данные этого состава пока не добавлены."
+                        )
                     }
                 </div>
             </div>
 
             <div class="stats-overall-section">
                 <h3>ИГРОКИ СОСТАВА</h3>
+
                 ${renderTeamPlayerTable(team, matches)}
             </div>
         `;
+
+        bindPlayerLinks(container);
     }
 
     function numberCard(label, value) {
@@ -294,7 +340,7 @@
 
     function renderTeamPlayerTable(team, matches) {
         const names = new Set([
-            ...team.roster,
+            ...(team.roster || []),
             ...getPlayersFromMaps(matches)
         ]);
 
@@ -304,10 +350,14 @@
             return `
                 <tr>
                     <td>
-                        <span class="stats-player-name" data-player="${escapeHTML(name)}">
+                        <span
+                            class="stats-player-name"
+                            data-player="${escapeHTML(name)}"
+                        >
                             ${escapeHTML(name)}
                         </span>
                     </td>
+
                     <td>${totals.maps || "—"}</td>
                     <td>${totals.kills || "—"}</td>
                     <td>${totals.deaths || "—"}</td>
@@ -330,6 +380,7 @@
                             <th>RATING</th>
                         </tr>
                     </thead>
+
                     <tbody>${rows}</tbody>
                 </table>
             </div>
@@ -359,8 +410,14 @@
 
         container.innerHTML = `
             <div class="stats-heading">
-                <span class="stats-eyebrow">TOURNAMENT / ${escapeHTML(team.name)}</span>
-                <h1 class="stats-title">${escapeHTML(state.tournament)}</h1>
+                <span class="stats-eyebrow">
+                    TOURNAMENT / ${escapeHTML(team.name)}
+                </span>
+
+                <h1 class="stats-title">
+                    ${escapeHTML(state.tournament)}
+                </h1>
+
                 <p class="stats-description">
                     История выступлений ${escapeHTML(team.name)}
                 </p>
@@ -390,14 +447,21 @@
             <button
                 class="stats-match-card ${resultClass}"
                 data-match="${escapeHTML(match.id)}"
+                type="button"
             >
                 <div class="stats-match-team">
-                    <strong>${escapeHTML(getTeam(match.team)?.name || "Vanguard")}</strong>
+                    <strong>
+                        ${escapeHTML(getTeam(match.team)?.name || "Vanguard")}
+                    </strong>
+
                     <span>VANGUARD ESPORTS</span>
                 </div>
 
                 <div>
-                    <div class="stats-match-score">${escapeHTML(match.result)}</div>
+                    <div class="stats-match-score">
+                        ${escapeHTML(match.result)}
+                    </div>
+
                     <div class="stats-match-status">
                         ${match.outcome === "win" ? "ПОБЕДА" : "ПОРАЖЕНИЕ"}
                     </div>
@@ -442,7 +506,8 @@
             <div class="stats-match-header">
                 <div>
                     <span class="stats-eyebrow">
-                        ${escapeHTML(match.name)} / ${escapeHTML(match.stage || "")}
+                        ${escapeHTML(match.name)} /
+                        ${escapeHTML(match.stage || "")}
                     </span>
 
                     <h2>
@@ -453,7 +518,7 @@
 
                     <p>${escapeHTML(match.date || "Дата не указана")}</p>
 
-                    <span class="stats-label ${match.outcome}">
+                    <span class="stats-label ${escapeHTML(match.outcome)}">
                         ${match.outcome === "win" ? "ПОБЕДА" : "ПОРАЖЕНИЕ"}
                     </span>
                 </div>
@@ -467,7 +532,9 @@
                 ? `
                     <div class="stats-empty">
                         <strong>ТЕХНИЧЕСКИЙ РЕЗУЛЬТАТ</strong>
-                        <p>${escapeHTML(match.note || "Техническое решение организаторов.")}</p>
+                        <p>
+                            ${escapeHTML(match.note || "Техническое решение организаторов.")}
+                        </p>
                     </div>
                 `
                 : ""
@@ -475,16 +542,14 @@
 
             <div class="stats-overall-section">
                 <h3>КАРТЫ МАТЧА</h3>
-                <div class="stats-maps-list">${mapsHTML}</div>
+
+                <div class="stats-maps-list">
+                    ${mapsHTML}
+                </div>
             </div>
         `;
 
-        container.querySelectorAll("[data-player]").forEach(element => {
-            element.addEventListener("click", event => {
-                event.stopPropagation();
-                openPlayer(element.dataset.player);
-            });
-        });
+        bindPlayerLinks(container);
     }
 
     function renderMapCard(map) {
@@ -525,14 +590,30 @@
                                             ${escapeHTML(player.name)}
                                         </span>
                                     </td>
+
                                     <td>${format(player.kills)}</td>
                                     <td>${format(player.deaths)}</td>
                                     <td>${format(player.assists)}</td>
                                     <td>${format(player.rating)}</td>
                                     <td>${format(player.adr)}</td>
-                                    <td>${player.kast !== undefined ? `${player.kast}%` : "—"}</td>
-                                    <td>${player.hs !== undefined ? `${player.hs}%` : "—"}</td>
-                                    <td>${player.impact !== undefined ? `${player.impact}%` : "—"}</td>
+
+                                    <td>
+                                        ${player.kast !== undefined
+                                            ? `${player.kast}%`
+                                            : "—"}
+                                    </td>
+
+                                    <td>
+                                        ${player.hs !== undefined
+                                            ? `${player.hs}%`
+                                            : "—"}
+                                    </td>
+
+                                    <td>
+                                        ${player.impact !== undefined
+                                            ? `${player.impact}%`
+                                            : "—"}
+                                    </td>
                                 </tr>
                             `).join("")}
                         </tbody>
@@ -558,11 +639,11 @@
                 </div>
 
                 <div class="stats-map-content">
-
                     ${map.mvp
                         ? `
                             <div class="stats-map-mvp">
                                 <span>MAP MVP</span>
+
                                 <strong>
                                     ${escapeHTML(map.mvp)}
                                     ${map.mvpRating ? ` · ${map.mvpRating}` : ""}
@@ -600,8 +681,12 @@
 
         container.innerHTML = `
             <div class="stats-heading">
-                <span class="stats-eyebrow">VANGUARD / ORGANIZATION DATA</span>
+                <span class="stats-eyebrow">
+                    VANGUARD / ORGANIZATION DATA
+                </span>
+
                 <h1 class="stats-title">ОБЩАЯ СТАТИСТИКА</h1>
+
                 <p class="stats-description">
                     Совокупные показатели организации по внесённым матчам
                 </p>
@@ -638,6 +723,7 @@
                                         <th>RATING</th>
                                     </tr>
                                 </thead>
+
                                 <tbody>
                                     ${bestPlayers.map(player => `
                                         <tr>
@@ -649,6 +735,7 @@
                                                     ${escapeHTML(player.name)}
                                                 </span>
                                             </td>
+
                                             <td>${player.maps}</td>
                                             <td>${player.kills}</td>
                                             <td>${player.deaths}</td>
@@ -660,7 +747,10 @@
                             </table>
                         </div>
                     `
-                    : emptyState("НЕТ ДАННЫХ", "Статистика появится после добавления матчей.")
+                    : emptyState(
+                        "НЕТ ДАННЫХ",
+                        "Статистика появится после добавления матчей."
+                    )
                 }
             </div>
         `;
@@ -676,7 +766,7 @@
         const names = new Set();
 
         Object.values(DB.teams).forEach(team => {
-            team.roster.forEach(name => names.add(name));
+            (team.roster || []).forEach(name => names.add(name));
         });
 
         getPlayersFromMaps(DB.tournaments).forEach(name => {
@@ -688,7 +778,7 @@
 
     function getPlayerTeams(name) {
         return Object.values(DB.teams)
-            .filter(team => team.roster.includes(name))
+            .filter(team => (team.roster || []).includes(name))
             .map(team => team.name);
     }
 
@@ -700,8 +790,12 @@
 
         container.innerHTML = `
             <div class="stats-heading">
-                <span class="stats-eyebrow">PLAYER DATABASE / VANGUARD</span>
+                <span class="stats-eyebrow">
+                    PLAYER DATABASE / VANGUARD
+                </span>
+
                 <h1 class="stats-title">ИГРОКИ</h1>
+
                 <p class="stats-description">
                     Личная статистика игроков по всем матчам, включая выступления в качестве стенд-ина
                 </p>
@@ -713,11 +807,22 @@
                     const teams = getPlayerTeams(name);
 
                     return `
-                        <button class="stats-player-card" data-player="${escapeHTML(name)}">
-                            <p>${escapeHTML(teams.join(" / ") || "PLAYER HISTORY")}</p>
+                        <button
+                            class="stats-player-card"
+                            data-player="${escapeHTML(name)}"
+                            type="button"
+                        >
+                            <p>
+                                ${escapeHTML(teams.join(" / ") || "PLAYER HISTORY")}
+                            </p>
+
                             <h3>${escapeHTML(name)}</h3>
+
                             <strong>${totals.rating}</strong>
-                            <p>СРЕДНИЙ RATING · ${totals.maps} КАРТ</p>
+
+                            <p>
+                                СРЕДНИЙ RATING · ${totals.maps} КАРТ
+                            </p>
                         </button>
                     `;
                 }).join("")}
@@ -760,8 +865,14 @@
 
         container.innerHTML = `
             <div class="stats-heading">
-                <span class="stats-eyebrow">PLAYER PERFORMANCE / CAREER</span>
-                <h1 class="stats-title">${escapeHTML(name)}</h1>
+                <span class="stats-eyebrow">
+                    PLAYER PERFORMANCE / CAREER
+                </span>
+
+                <h1 class="stats-title">
+                    ${escapeHTML(name)}
+                </h1>
+
                 <p class="stats-description">
                     История индивидуальных выступлений игрока Vanguard Esports
                 </p>
@@ -770,8 +881,12 @@
             <div class="stats-profile">
                 <div class="stats-profile-main">
                     <span class="stats-eyebrow">PLAYER PROFILE</span>
+
                     <h2>${escapeHTML(name)}</h2>
-                    <p>${escapeHTML(teams.join(" / ") || "Исторические выступления")}</p>
+
+                    <p>
+                        ${escapeHTML(teams.join(" / ") || "Исторические выступления")}
+                    </p>
                 </div>
 
                 <div class="stats-profile-content">
@@ -786,7 +901,13 @@
                         ${numberCard("ASSISTS", totals.assists)}
                         ${numberCard("RATING", totals.rating)}
                         ${numberCard("ADR", totals.adr)}
-                        ${numberCard("K/D", totals.deaths ? (totals.kills / totals.deaths).toFixed(2) : "—")}
+
+                        ${numberCard(
+                            "K/D",
+                            totals.deaths
+                                ? (totals.kills / totals.deaths).toFixed(2)
+                                : "—"
+                        )}
                     </div>
                 </div>
             </div>
@@ -809,6 +930,7 @@
                                         <th>RATING</th>
                                     </tr>
                                 </thead>
+
                                 <tbody>${history}</tbody>
                             </table>
                         </div>
@@ -837,7 +959,8 @@
 
     function bindPlayerLinks(container) {
         $$("[data-player]", container).forEach(element => {
-            element.addEventListener("click", () => {
+            element.addEventListener("click", event => {
+                event.stopPropagation();
                 openPlayer(element.dataset.player);
             });
         });
@@ -848,7 +971,11 @@
     ===================================== */
 
     document.addEventListener("click", event => {
-        const openButton = event.target.closest("[data-open]");
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        const openButton = target.closest("[data-open]");
 
         if (openButton) {
             const destination = openButton.dataset.open;
@@ -871,35 +998,35 @@
             return;
         }
 
-        const backButton = event.target.closest("[data-back]");
+        const backButton = target.closest("[data-back]");
 
         if (backButton) {
             backTo(backButton.dataset.back);
             return;
         }
 
-        const teamButton = event.target.closest("[data-team]");
+        const teamButton = target.closest("[data-team]");
 
         if (teamButton) {
             openTeam(teamButton.dataset.team);
             return;
         }
 
-        const tournamentButton = event.target.closest("[data-tournament]");
+        const tournamentButton = target.closest("[data-tournament]");
 
         if (tournamentButton) {
             openTournament(tournamentButton.dataset.tournament);
             return;
         }
 
-        const matchButton = event.target.closest("[data-match]");
+        const matchButton = target.closest("[data-match]");
 
         if (matchButton) {
             openMatch(matchButton.dataset.match);
             return;
         }
 
-        const playerButton = event.target.closest("[data-player]");
+        const playerButton = target.closest("[data-player]");
 
         if (playerButton) {
             openPlayer(playerButton.dataset.player);
@@ -907,15 +1034,46 @@
     });
 
     /* =====================================
+       INTRO SCREEN
+    ===================================== */
+
+    function initializeIntro() {
+        const intro = $("#statsIntro");
+        const enterButton = $("#introEnter");
+
+        if (!intro || !enterButton) return;
+
+        enterButton.addEventListener("click", () => {
+            document.body.classList.add("stats-entered");
+            intro.classList.add("is-hidden");
+
+            renderTeams();
+            showView("teams");
+        });
+    }
+
+    /* =====================================
        INITIALIZATION
     ===================================== */
 
     function initialize() {
         renderTeams();
-        showView("home");
+        renderOverall();
+        renderPlayers();
+
+        initializeIntro();
+
+        // До нажатия кнопки заставки основной экран скрыт.
+        // Если заставки нет, сразу показываем выбор составов.
+        if (!$("#statsIntro")) {
+            showView("teams");
+        } else {
+            showView("home");
+        }
 
         console.log("[VANGUARD] Statistics system initialized.");
         console.log(`[VANGUARD] ${DB.tournaments.length} match records loaded.`);
+        console.log(`[VANGUARD] ${Object.keys(DB.teams).length} teams loaded.`);
     }
 
     initialize();
