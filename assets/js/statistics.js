@@ -2,6 +2,7 @@
 /* =========================================
    VANGUARD ESPORTS
    STATISTICS ENGINE
+   Version: 2.0
 ========================================= */
 
 (() => {
@@ -12,10 +13,6 @@
     ===================================== */
 
     const DB = window.VANGUARD_STATISTICS || {};
-
-    if (!window.VANGUARD_STATISTICS) {
-        console.error("[VANGUARD] Statistics database not found.");
-    }
 
     const TEAMS = DB.teams && typeof DB.teams === "object"
         ? DB.teams
@@ -38,10 +35,11 @@
         team: null,
         tournament: null,
         match: null,
-        player: null
+        player: null,
+        playerReturnView: "players"
     };
 
-    const views = [
+    const VIEWS = [
         "home",
         "teams",
         "team",
@@ -51,6 +49,14 @@
         "players",
         "player"
     ];
+
+    /* =====================================
+       VALIDATION
+    ===================================== */
+
+    if (!window.VANGUARD_STATISTICS) {
+        console.error("[VANGUARD] Statistics database not found.");
+    }
 
     /* =====================================
        HELPERS
@@ -65,36 +71,114 @@
             "'": "&#039;"
         })[char]);
 
-    const format = value =>
-        value === undefined ||
-        value === null ||
-        value === ""
-            ? "—"
-            : value;
+    const format = value => {
+        if (
+            value === undefined ||
+            value === null ||
+            value === ""
+        ) {
+            return "—";
+        }
 
-    const getTeam = id => TEAMS[id] || null;
+        return value;
+    };
+
+    const formatNumber = value => {
+        const number = Number(value);
+
+        if (!Number.isFinite(number)) {
+            return "—";
+        }
+
+        return Number.isInteger(number)
+            ? String(number)
+            : number.toFixed(2);
+    };
+
+    const formatAverage = (rows, key) => {
+        const values = rows
+            .map(row => row[key])
+            .filter(value =>
+                value !== undefined &&
+                value !== null &&
+                value !== "" &&
+                Number.isFinite(Number(value))
+            )
+            .map(Number);
+
+        if (!values.length) return "—";
+
+        const result = values.reduce(
+            (total, value) => total + value,
+            0
+        ) / values.length;
+
+        return result.toFixed(2);
+    };
+
+    const sum = (rows, key) =>
+        rows.reduce((total, row) => {
+            const value = row?.[key];
+
+            if (
+                value === undefined ||
+                value === null ||
+                value === "" ||
+                !Number.isFinite(Number(value))
+            ) {
+                return total;
+            }
+
+            return total + Number(value);
+        }, 0);
+
+    const getTeam = id =>
+        TEAMS[id] || null;
 
     const getTeamMatches = id =>
         MATCHES.filter(match => match.team === id);
 
+    const getMatchById = id =>
+        MATCHES.find(match => match.id === id) || null;
+
+    const getMapList = match =>
+        Array.isArray(match?.maps)
+            ? match.maps
+            : [];
+
+    const isTechnicalMap = map =>
+        Boolean(
+            map?.technical ||
+            String(map?.score || "").trim().toUpperCase() === "ТП"
+        );
+
+    const isPlayedMap = map =>
+        !isTechnicalMap(map);
+
     const getAllMaps = matches =>
         matches.flatMap(match =>
-            (Array.isArray(match.maps) ? match.maps : []).map(map => ({
+            getMapList(match).map(map => ({
                 ...map,
                 matchId: match.id,
                 tournament: match.name,
                 opponent: match.opponent,
-                matchDate: match.date
+                matchDate: match.date,
+                team: match.team,
+                matchOutcome: match.outcome,
+                stage: match.stage
             }))
         );
+
+    const getPlayedMaps = matches =>
+        getAllMaps(matches).filter(isPlayedMap);
 
     const getPlayersFromMaps = matches => {
         const players = new Set();
 
-        getAllMaps(matches).forEach(map => {
+        getPlayedMaps(matches).forEach(map => {
             (Array.isArray(map.players) ? map.players : [])
                 .forEach(player => {
-                    if (player.name) {
+                    if (player?.name) {
                         players.add(player.name);
                     }
                 });
@@ -103,15 +187,10 @@
         return [...players];
     };
 
-    const getPlayerMaps = (name, matches = MATCHES) =>
-        getAllMaps(matches).filter(map =>
-            (map.players || []).some(player => player.name === name)
-        );
-
     const getPlayerRows = (name, matches = MATCHES) =>
-        getAllMaps(matches).flatMap(map =>
+        getPlayedMaps(matches).flatMap(map =>
             (Array.isArray(map.players) ? map.players : [])
-                .filter(player => player.name === name)
+                .filter(player => player?.name === name)
                 .map(player => ({
                     ...player,
                     map: map.name,
@@ -119,27 +198,21 @@
                     outcome: map.outcome,
                     opponent: map.opponent,
                     tournament: map.tournament,
-                    matchId: map.matchId
+                    matchId: map.matchId,
+                    matchDate: map.matchDate,
+                    team: map.team,
+                    stage: map.stage
                 }))
         );
 
-    const sum = (rows, key) =>
-        rows.reduce(
-            (total, row) => total + (Number(row[key]) || 0),
-            0
-        );
+    const getPlayerMatches = (name, matches = MATCHES) => {
+        const rows = getPlayerRows(name, matches);
 
-    const average = (rows, key) => {
-        const valid = rows
-            .map(row => Number(row[key]))
-            .filter(value => Number.isFinite(value));
-
-        if (!valid.length) return "—";
-
-        return (
-            valid.reduce((total, value) => total + value, 0) /
-            valid.length
-        ).toFixed(2);
+        return [
+            ...new Set(
+                rows.map(row => row.matchId).filter(Boolean)
+            )
+        ];
     };
 
     const getWinCount = matches =>
@@ -148,62 +221,155 @@
     const getLossCount = matches =>
         matches.filter(match => match.outcome === "loss").length;
 
+    const getTechnicalCount = matches =>
+        matches.filter(match => match.technical).length;
+
+    /* =====================================
+       PLAYER TOTALS
+    ===================================== */
+
     const getPlayerTotals = (name, matches = MATCHES) => {
         const rows = getPlayerRows(name, matches);
 
+        const kills = sum(rows, "kills");
+        const deaths = sum(rows, "deaths");
+        const assists = sum(rows, "assists");
+
         return {
             maps: rows.length,
-            kills: sum(rows, "kills"),
-            deaths: sum(rows, "deaths"),
-            assists: sum(rows, "assists"),
-            adr: average(rows, "adr"),
-            rating: average(rows, "rating"),
-            kast: average(rows, "kast"),
-            hs: average(rows, "hs"),
-            impact: average(rows, "impact")
+            matches: getPlayerMatches(name, matches).length,
+
+            kills,
+            deaths,
+            assists,
+
+            kd: deaths > 0
+                ? (kills / deaths).toFixed(2)
+                : "—",
+
+            adr: formatAverage(rows, "adr"),
+            rating: formatAverage(rows, "rating"),
+            kast: formatAverage(rows, "kast"),
+            hs: formatAverage(rows, "hs"),
+            impact: formatAverage(rows, "impact")
         };
     };
 
+    /* =====================================
+       TEAM TOTALS
+    ===================================== */
+
     const getTeamTotals = matches => {
-        const maps = getAllMaps(matches);
-        const playerRows = maps.flatMap(map => map.players || []);
+        const maps = getPlayedMaps(matches);
+
+        const playerRows = maps.flatMap(map =>
+            Array.isArray(map.players)
+                ? map.players
+                : []
+        );
+
+        const players = new Set(
+            playerRows
+                .map(player => player?.name)
+                .filter(Boolean)
+        );
 
         return {
             matches: matches.length,
             wins: getWinCount(matches),
             losses: getLossCount(matches),
+            technical: getTechnicalCount(matches),
+
             maps: maps.length,
+
             kills: sum(playerRows, "kills"),
             deaths: sum(playerRows, "deaths"),
             assists: sum(playerRows, "assists"),
-            players: new Set(
-                playerRows.map(player => player.name).filter(Boolean)
-            ).size
+
+            players: players.size
         };
     };
+
+    /* =====================================
+       DATE HELPERS
+    ===================================== */
+
+    const formatDate = value => {
+        if (!value) return "ДАТА НЕ УКАЗАНА";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(value);
+        }
+
+        return new Intl.DateTimeFormat("ru-RU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }).format(date);
+    };
+
+    /* =====================================
+       SAFE RENDER
+    ===================================== */
 
     function safeRender(name, callback) {
         try {
             callback();
         } catch (error) {
-            console.error(`[VANGUARD] ${name} rendering error:`, error);
+            console.error(
+                `[VANGUARD] ${name} rendering error:`,
+                error
+            );
         }
     }
 
     /* =====================================
-       VIEW NAVIGATION
+       EMPTY STATE
     ===================================== */
 
-    const showView = name => {
-        if (!views.includes(name)) return;
+    function emptyState(title, description) {
+        return `
+            <div class="stats-empty">
+                <strong>${escapeHTML(title)}</strong>
+                <p>${escapeHTML(description)}</p>
+            </div>
+        `;
+    }
+
+    /* =====================================
+       NUMBER CARD
+    ===================================== */
+
+    function numberCard(label, value) {
+        return `
+            <div class="stats-number-card">
+                <span>${escapeHTML(label)}</span>
+                <strong>${escapeHTML(format(value))}</strong>
+            </div>
+        `;
+    }
+
+    /* =====================================
+       NAVIGATION
+    ===================================== */
+
+    function showView(name) {
+        if (!VIEWS.includes(name)) return;
 
         state.view = name;
 
-        views.forEach(view => {
-            const element = document.getElementById(`stats-${view}`);
+        VIEWS.forEach(view => {
+            const element = document.getElementById(
+                `stats-${view}`
+            );
 
             if (element) {
-                element.classList.toggle("active", view === name);
+                element.classList.toggle(
+                    "active",
+                    view === name
+                );
             }
         });
 
@@ -211,16 +377,15 @@
             top: 0,
             behavior: "smooth"
         });
-    };
-
-    const backTo = name => showView(name);
+    }
 
     /* =====================================
-       TEAM SELECTION
+       TEAM LIST
     ===================================== */
 
     function renderTeams() {
         const container = $("#team-list");
+
         if (!container) return;
 
         const teams = Object.values(TEAMS);
@@ -236,7 +401,9 @@
         container.innerHTML = teams.map((team, index) => {
             const matches = getTeamMatches(team.id);
             const totals = getTeamTotals(matches);
-            const roster = team.roster || [];
+            const roster = Array.isArray(team.roster)
+                ? team.roster
+                : [];
 
             return `
                 <button
@@ -245,7 +412,8 @@
                     type="button"
                 >
                     <span class="stats-team-card-index">
-                        ${String(index + 1).padStart(2, "0")} / VANGUARD ESPORTS
+                        ${String(index + 1).padStart(2, "0")}
+                        / VANGUARD ESPORTS
                     </span>
 
                     <div class="stats-team-card-content">
@@ -265,11 +433,13 @@
                     <div class="stats-team-card-footer">
                         <span>
                             ${totals.matches} МАТЧЕЙ
-                            <span>·</span>
+                            ·
                             ${totals.wins} ПОБЕД
                         </span>
 
-                        <span class="stats-team-card-arrow">↗</span>
+                        <span class="stats-team-card-arrow">
+                            ↗
+                        </span>
                     </div>
                 </button>
             `;
@@ -288,7 +458,7 @@
     }
 
     /* =====================================
-       TEAM OVERVIEW
+       TEAM DETAIL
     ===================================== */
 
     function renderTeamDetail() {
@@ -315,7 +485,8 @@
                 </h1>
 
                 <p class="stats-description">
-                    Официальные результаты, турниры и индивидуальные показатели состава
+                    Официальные результаты, турниры
+                    и индивидуальные показатели состава
                 </p>
             </div>
 
@@ -346,12 +517,17 @@
                                         <h3>${escapeHTML(name)}</h3>
 
                                         <p>
-                                            ${tournamentMatches.length} МАТЧЕЙ
-                                            · ${getWinCount(tournamentMatches)} ПОБЕД
+                                            ${tournamentMatches.length}
+                                            МАТЧЕЙ
+                                            ·
+                                            ${getWinCount(tournamentMatches)}
+                                            ПОБЕД
                                         </p>
                                     </div>
 
-                                    <span class="stats-tournament-result">↗</span>
+                                    <span class="stats-tournament-result">
+                                        ↗
+                                    </span>
                                 </button>
                             `;
                         }).join("")
@@ -365,21 +541,15 @@
 
             <div class="stats-overall-section">
                 <h3>ИГРОКИ СОСТАВА</h3>
+
                 ${renderTeamPlayerTable(team, matches)}
             </div>
         `;
-
-        bindPlayerLinks(container);
     }
 
-    function numberCard(label, value) {
-        return `
-            <div class="stats-number-card">
-                <span>${escapeHTML(label)}</span>
-                <strong>${format(value)}</strong>
-            </div>
-        `;
-    }
+    /* =====================================
+       TEAM PLAYER TABLE
+    ===================================== */
 
     function renderTeamPlayerTable(team, matches) {
         const names = new Set([
@@ -396,16 +566,18 @@
                         <span
                             class="stats-player-name"
                             data-player="${escapeHTML(name)}"
+                            role="button"
+                            tabindex="0"
                         >
                             ${escapeHTML(name)}
                         </span>
                     </td>
 
-                    <td>${totals.maps || "—"}</td>
-                    <td>${totals.kills || "—"}</td>
-                    <td>${totals.deaths || "—"}</td>
-                    <td>${totals.assists || "—"}</td>
-                    <td>${totals.rating}</td>
+                    <td>${format(totals.maps || "—")}</td>
+                    <td>${format(totals.kills)}</td>
+                    <td>${format(totals.deaths)}</td>
+                    <td>${format(totals.assists)}</td>
+                    <td>${format(totals.rating)}</td>
                 </tr>
             `;
         }).join("");
@@ -437,7 +609,11 @@
     function openTournament(name) {
         state.tournament = name;
 
-        safeRender("Tournament detail", renderTournamentDetail);
+        safeRender(
+            "Tournament detail",
+            renderTournamentDetail
+        );
+
         showView("tournament");
     }
 
@@ -450,6 +626,8 @@
         const matches = getTeamMatches(team.id).filter(
             match => match.name === state.tournament
         );
+
+        const totals = getTeamTotals(matches);
 
         container.innerHTML = `
             <div class="stats-heading">
@@ -467,27 +645,38 @@
             </div>
 
             <div class="stats-overview">
-                ${numberCard("МАТЧИ", matches.length)}
-                ${numberCard("ПОБЕДЫ", getWinCount(matches))}
-                ${numberCard("ПОРАЖЕНИЯ", getLossCount(matches))}
-                ${numberCard("ТУРНИР", "—")}
+                ${numberCard("МАТЧИ", totals.matches)}
+                ${numberCard("ПОБЕДЫ", totals.wins)}
+                ${numberCard("ПОРАЖЕНИЯ", totals.losses)}
+                ${numberCard("СЫГРАНО КАРТ", totals.maps)}
             </div>
 
             <h2 class="stats-section-title">МАТЧИ</h2>
 
             <div class="stats-match-list">
                 ${matches.length
-                    ? matches.map(match => renderMatchCard(match)).join("")
-                    : emptyState("НЕТ МАТЧЕЙ", "Матчи турнира пока не добавлены.")
+                    ? matches.map(match =>
+                        renderMatchCard(match)
+                    ).join("")
+                    : emptyState(
+                        "НЕТ МАТЧЕЙ",
+                        "Матчи турнира пока не добавлены."
+                    )
                 }
             </div>
         `;
     }
 
+    /* =====================================
+       MATCH CARD
+    ===================================== */
+
     function renderMatchCard(match) {
         const resultClass = match.outcome === "win"
             ? "stats-win"
-            : "stats-loss";
+            : match.outcome === "loss"
+                ? "stats-loss"
+                : "";
 
         const status = match.outcome === "win"
             ? "ПОБЕДА"
@@ -503,7 +692,9 @@
             >
                 <div class="stats-match-team">
                     <strong>
-                        ${escapeHTML(getTeam(match.team)?.name || "Vanguard")}
+                        ${escapeHTML(
+                            getTeam(match.team)?.name || "Vanguard"
+                        )}
                     </strong>
 
                     <span>VANGUARD ESPORTS</span>
@@ -520,39 +711,54 @@
                 </div>
 
                 <div class="stats-match-team">
-                    <strong>${escapeHTML(match.opponent)}</strong>
-                    <span>${escapeHTML(match.stage || "")}</span>
+                    <strong>
+                        ${escapeHTML(match.opponent)}
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(match.stage || "")}
+                    </span>
                 </div>
             </button>
         `;
     }
 
     /* =====================================
-       MATCH DETAILS
+       MATCH DETAIL
     ===================================== */
 
     function openMatch(id) {
-        const match = MATCHES.find(item => item.id === id);
+        const match = getMatchById(id);
+
         if (!match) return;
 
         state.match = id;
 
-        safeRender("Match detail", () => renderMatchDetail(match));
+        safeRender(
+            "Match detail",
+            () => renderMatchDetail(match)
+        );
+
         showView("match");
     }
 
     function renderMatchDetail(match) {
         const container = $("#match-detail");
+
         if (!container) return;
 
         const team = getTeam(match.team);
-        const maps = Array.isArray(match.maps) ? match.maps : [];
+        const maps = getMapList(match);
+
+        const playedMaps = maps.filter(isPlayedMap);
+        const technicalMaps = maps.filter(isTechnicalMap);
 
         const mapsHTML = maps.length
             ? maps.map(map => renderMapCard(map)).join("")
             : emptyState(
-                "НЕТ ИНДИВИДУАЛЬНОЙ СТАТИСТИКИ",
-                match.note || "Данные по картам и игрокам пока отсутствуют."
+                "НЕТ ДАННЫХ ПО КАРТАМ",
+                match.note ||
+                "Данные по картам пока не добавлены."
             );
 
         const status = match.outcome === "win"
@@ -565,7 +771,8 @@
             <div class="stats-match-header">
                 <div>
                     <span class="stats-eyebrow">
-                        ${escapeHTML(match.name)} /
+                        ${escapeHTML(match.name)}
+                        /
                         ${escapeHTML(match.stage || "")}
                     </span>
 
@@ -575,7 +782,7 @@
                         ${escapeHTML(match.opponent)}
                     </h2>
 
-                    <p>${escapeHTML(match.date || "Дата не указана")}</p>
+                    <p>${escapeHTML(formatDate(match.date))}</p>
 
                     <span class="stats-label ${escapeHTML(match.outcome || "")}">
                         ${status}
@@ -589,15 +796,26 @@
 
             ${match.technical
                 ? `
-                    <div class="stats-empty">
+                    <div class="stats-empty stats-technical-result">
                         <strong>ТЕХНИЧЕСКИЙ РЕЗУЛЬТАТ</strong>
+
                         <p>
-                            ${escapeHTML(match.note || "Техническое решение организаторов.")}
+                            ${escapeHTML(
+                                match.note ||
+                                "Техническое решение организаторов."
+                            )}
                         </p>
                     </div>
                 `
                 : ""
             }
+
+            <div class="stats-overview">
+                ${numberCard("КАРТ В СПИСКЕ", maps.length)}
+                ${numberCard("СЫГРАНО КАРТ", playedMaps.length)}
+                ${numberCard("ТЕХНИЧЕСКИХ КАРТ", technicalMaps.length)}
+                ${numberCard("СТАТУС", status)}
+            </div>
 
             <div class="stats-overall-section">
                 <h3>КАРТЫ МАТЧА</h3>
@@ -611,6 +829,10 @@
         bindPlayerLinks(container);
     }
 
+    /* =====================================
+       MAP CARD
+    ===================================== */
+
     function renderMapCard(map) {
         const image = MAP_IMAGES[map.name];
 
@@ -622,7 +844,9 @@
             ? map.players
             : [];
 
-        const table = players.length
+        const technical = isTechnicalMap(map);
+
+        const table = players.length && !technical
             ? `
                 <div class="stats-table-wrap">
                     <table class="stats-table">
@@ -647,6 +871,8 @@
                                         <span
                                             class="stats-player-name"
                                             data-player="${escapeHTML(player.name)}"
+                                            role="button"
+                                            tabindex="0"
                                         >
                                             ${escapeHTML(player.name)}
                                         </span>
@@ -657,24 +883,19 @@
                                     <td>${format(player.assists)}</td>
                                     <td>${format(player.rating)}</td>
                                     <td>${format(player.adr)}</td>
-
                                     <td>
-                                        ${player.kast !== undefined
-                                            ? `${player.kast}%`
+                                        ${player.kast !== undefined &&
+                                          player.kast !== null
+                                            ? `${format(player.kast)}%`
                                             : "—"}
                                     </td>
-
                                     <td>
-                                        ${player.hs !== undefined
-                                            ? `${player.hs}%`
+                                        ${player.hs !== undefined &&
+                                          player.hs !== null
+                                            ? `${format(player.hs)}%`
                                             : "—"}
                                     </td>
-
-                                    <td>
-                                        ${player.impact !== undefined
-                                            ? `${player.impact}%`
-                                            : "—"}
-                                    </td>
+                                    <td>${format(player.impact)}</td>
                                 </tr>
                             `).join("")}
                         </tbody>
@@ -682,9 +903,11 @@
                 </div>
             `
             : emptyState(
-                map.technical ? "ТЕХНИЧЕСКАЯ КАРТА" : "СТАТИСТИКА ОТСУТСТВУЕТ",
+                technical
+                    ? "ТЕХНИЧЕСКАЯ КАРТА"
+                    : "СТАТИСТИКА ОТСУТСТВУЕТ",
                 map.note || (
-                    map.technical
+                    technical
                         ? "Карта завершена техническим решением."
                         : "Для этой карты индивидуальные показатели не предоставлены."
                 )
@@ -695,7 +918,12 @@
                 <div class="stats-map-visual" ${imageStyle}>
                     <div>
                         <h3>${escapeHTML(map.name)}</h3>
-                        <p>MAP PERFORMANCE</p>
+
+                        <p>
+                            ${technical
+                                ? "TECHNICAL RESULT"
+                                : "MAP PERFORMANCE"}
+                        </p>
                     </div>
 
                     <div class="stats-map-score">
@@ -711,7 +939,11 @@
 
                                 <strong>
                                     ${escapeHTML(map.mvp)}
-                                    ${map.mvpRating ? ` · ${escapeHTML(map.mvpRating)}` : ""}
+
+                                    ${map.mvpRating !== undefined &&
+                                      map.mvpRating !== null
+                                        ? ` · ${escapeHTML(map.mvpRating)}`
+                                        : ""}
                                 </strong>
                             </div>
                         `
@@ -730,27 +962,28 @@
 
     function renderOverall() {
         const container = $("#overall-detail");
+
         if (!container) return;
 
-        const matches = MATCHES;
-        const totals = getTeamTotals(matches);
-        const players = getPlayersFromMaps(matches);
+        const totals = getTeamTotals(MATCHES);
+        const players = getPlayersFromMaps(MATCHES);
+
+        const technicalMatches = MATCHES.filter(
+            match => match.technical
+        ).length;
 
         const bestPlayers = players
             .map(name => ({
                 name,
                 ...getPlayerTotals(name)
             }))
-            .filter(player => player.maps > 0)
-            .sort((a, b) => {
-                const ratingA = Number(a.rating);
-                const ratingB = Number(b.rating);
-
-                if (!Number.isFinite(ratingA)) return 1;
-                if (!Number.isFinite(ratingB)) return -1;
-
-                return ratingB - ratingA;
-            });
+            .filter(player =>
+                player.maps > 0 &&
+                player.rating !== "—"
+            )
+            .sort((a, b) =>
+                Number(b.rating) - Number(a.rating)
+            );
 
         container.innerHTML = `
             <div class="stats-heading">
@@ -758,10 +991,13 @@
                     VANGUARD / ORGANIZATION DATA
                 </span>
 
-                <h1 class="stats-title">ОБЩАЯ СТАТИСТИКА</h1>
+                <h1 class="stats-title">
+                    ОБЩАЯ СТАТИСТИКА
+                </h1>
 
                 <p class="stats-description">
-                    Совокупные показатели организации по внесённым матчам
+                    Совокупные показатели организации
+                    по внесённым матчам
                 </p>
             </div>
 
@@ -779,6 +1015,11 @@
                 ${numberCard("ИГРОКИ", players.length)}
             </div>
 
+            <div class="stats-overview">
+                ${numberCard("ТЕХНИЧЕСКИЕ МАТЧИ", technicalMatches)}
+                ${numberCard("СОСТАВЫ", Object.keys(TEAMS).length)}
+            </div>
+
             <div class="stats-overall-section">
                 <h3>ЛУЧШИЕ ПО РЕЙТИНГУ</h3>
 
@@ -793,6 +1034,7 @@
                                         <th>K</th>
                                         <th>D</th>
                                         <th>A</th>
+                                        <th>K/D</th>
                                         <th>RATING</th>
                                     </tr>
                                 </thead>
@@ -804,6 +1046,8 @@
                                                 <span
                                                     class="stats-player-name"
                                                     data-player="${escapeHTML(player.name)}"
+                                                    role="button"
+                                                    tabindex="0"
                                                 >
                                                     ${escapeHTML(player.name)}
                                                 </span>
@@ -813,6 +1057,7 @@
                                             <td>${player.kills}</td>
                                             <td>${player.deaths}</td>
                                             <td>${player.assists}</td>
+                                            <td>${player.kd}</td>
                                             <td>${player.rating}</td>
                                         </tr>
                                     `).join("")}
@@ -839,24 +1084,31 @@
         const names = new Set();
 
         Object.values(TEAMS).forEach(team => {
-            (team.roster || []).forEach(name => names.add(name));
+            (team.roster || []).forEach(name => {
+                if (name) names.add(name);
+            });
         });
 
         getPlayersFromMaps(MATCHES).forEach(name => {
             names.add(name);
         });
 
-        return [...names].sort((a, b) => a.localeCompare(b));
+        return [...names].sort((a, b) =>
+            a.localeCompare(b)
+        );
     }
 
     function getPlayerTeams(name) {
         return Object.values(TEAMS)
-            .filter(team => (team.roster || []).includes(name))
+            .filter(team =>
+                (team.roster || []).includes(name)
+            )
             .map(team => team.name);
     }
 
     function renderPlayers() {
         const container = $("#players-detail");
+
         if (!container) return;
 
         const players = getAllPlayerNames();
@@ -870,36 +1122,50 @@
                 <h1 class="stats-title">ИГРОКИ</h1>
 
                 <p class="stats-description">
-                    Личная статистика игроков по всем матчам, включая выступления в качестве стенд-ина
+                    Личная статистика игроков по всем матчам,
+                    включая исторические выступления и стенд-ины
                 </p>
             </div>
 
-            <div class="stats-player-grid">
-                ${players.map(name => {
-                    const totals = getPlayerTotals(name);
-                    const teams = getPlayerTeams(name);
+            ${players.length
+                ? `
+                    <div class="stats-player-grid">
+                        ${players.map(name => {
+                            const totals = getPlayerTotals(name);
+                            const teams = getPlayerTeams(name);
 
-                    return `
-                        <button
-                            class="stats-player-card"
-                            data-player="${escapeHTML(name)}"
-                            type="button"
-                        >
-                            <p>
-                                ${escapeHTML(teams.join(" / ") || "PLAYER HISTORY")}
-                            </p>
+                            return `
+                                <button
+                                    class="stats-player-card"
+                                    data-player="${escapeHTML(name)}"
+                                    type="button"
+                                >
+                                    <p>
+                                        ${escapeHTML(
+                                            teams.join(" / ") ||
+                                            "PLAYER HISTORY"
+                                        )}
+                                    </p>
 
-                            <h3>${escapeHTML(name)}</h3>
+                                    <h3>${escapeHTML(name)}</h3>
 
-                            <strong>${totals.rating}</strong>
+                                    <strong>${escapeHTML(totals.rating)}</strong>
 
-                            <p>
-                                СРЕДНИЙ RATING · ${totals.maps} КАРТ
-                            </p>
-                        </button>
-                    `;
-                }).join("")}
-            </div>
+                                    <p>
+                                        СРЕДНИЙ RATING
+                                        ·
+                                        ${totals.maps} КАРТ
+                                    </p>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                `
+                : emptyState(
+                    "НЕТ ИГРОКОВ",
+                    "Игроки появятся после добавления составов и матчей."
+                )
+            }
         `;
     }
 
@@ -908,23 +1174,29 @@
     ===================================== */
 
     function openPlayer(name) {
-        state.player = name;
+        if (!name) return;
 
-        safeRender("Player profile", () => renderPlayerProfile(name));
+        state.player = name;
+        state.playerReturnView = state.view === "player"
+            ? state.playerReturnView
+            : state.view;
+
+        safeRender(
+            "Player profile",
+            () => renderPlayerProfile(name)
+        );
+
         showView("player");
     }
 
     function renderPlayerProfile(name) {
         const container = $("#player-detail");
+
         if (!container) return;
 
         const totals = getPlayerTotals(name);
         const rows = getPlayerRows(name);
         const teams = getPlayerTeams(name);
-
-        const matchIds = [
-            ...new Set(rows.map(row => row.matchId).filter(Boolean))
-        ];
 
         const history = rows.map(row => `
             <tr>
@@ -937,6 +1209,10 @@
                 <td>${format(row.rating)}</td>
             </tr>
         `).join("");
+
+        const teamLabel = teams.length
+            ? teams.join(" / ")
+            : "Исторические выступления";
 
         container.innerHTML = `
             <div class="stats-heading">
@@ -955,18 +1231,18 @@
 
             <div class="stats-profile">
                 <div class="stats-profile-main">
-                    <span class="stats-eyebrow">PLAYER PROFILE</span>
+                    <span class="stats-eyebrow">
+                        PLAYER PROFILE
+                    </span>
 
                     <h2>${escapeHTML(name)}</h2>
 
-                    <p>
-                        ${escapeHTML(teams.join(" / ") || "Исторические выступления")}
-                    </p>
+                    <p>${escapeHTML(teamLabel)}</p>
                 </div>
 
                 <div class="stats-profile-content">
                     <div class="stats-overview">
-                        ${numberCard("МАТЧИ", matchIds.length)}
+                        ${numberCard("МАТЧИ", totals.matches)}
                         ${numberCard("КАРТЫ", totals.maps)}
                         ${numberCard("KILLS", totals.kills)}
                         ${numberCard("DEATHS", totals.deaths)}
@@ -974,15 +1250,15 @@
 
                     <div class="stats-overview">
                         ${numberCard("ASSISTS", totals.assists)}
+                        ${numberCard("K/D", totals.kd)}
                         ${numberCard("RATING", totals.rating)}
                         ${numberCard("ADR", totals.adr)}
+                    </div>
 
-                        ${numberCard(
-                            "K/D",
-                            totals.deaths
-                                ? (totals.kills / totals.deaths).toFixed(2)
-                                : "—"
-                        )}
+                    <div class="stats-overview">
+                        ${numberCard("KAST", totals.kast === "—" ? "—" : `${totals.kast}%`)}
+                        ${numberCard("HS%", totals.hs === "—" ? "—" : `${totals.hs}%`)}
+                        ${numberCard("IMPACT", totals.impact)}
                     </div>
                 </div>
             </div>
@@ -1020,58 +1296,79 @@
     }
 
     /* =====================================
-       EMPTY STATE
-    ===================================== */
-
-    function emptyState(title, description) {
-        return `
-            <div class="stats-empty">
-                <strong>${escapeHTML(title)}</strong>
-                <p>${escapeHTML(description)}</p>
-            </div>
-        `;
-    }
-
-    /* =====================================
        PLAYER LINKS
     ===================================== */
 
     function bindPlayerLinks(container) {
         $$("[data-player]", container).forEach(element => {
+            if (element.dataset.playerBound === "true") return;
+
+            element.dataset.playerBound = "true";
+
             element.addEventListener("click", event => {
                 event.stopPropagation();
                 openPlayer(element.dataset.player);
             });
+
+            if (element.tagName !== "BUTTON") {
+                element.addEventListener("keydown", event => {
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        openPlayer(element.dataset.player);
+                    }
+                });
+            }
         });
     }
 
     /* =====================================
-       INTRO SCREEN
+       INTRO
     ===================================== */
 
     function initializeIntro() {
         const intro = $("#statsIntro");
         const enterButton = $("#introEnter");
 
-        if (!intro || !enterButton) return;
+        if (!intro || !enterButton) {
+            document.body.classList.add("stats-entered");
+            return;
+        }
 
         enterButton.addEventListener("click", () => {
             document.body.classList.add("stats-entered");
             intro.classList.add("is-hidden");
 
-            safeRender("Teams", renderTeams);
-            showView("teams");
+            showView("home");
         });
     }
 
     /* =====================================
-       EVENT HANDLING
+       FOOTER
+    ===================================== */
+
+    function initializeFooter() {
+        const year = $("#currentYear");
+
+        if (year) {
+            year.textContent = new Date().getFullYear();
+        }
+    }
+
+    /* =====================================
+       GLOBAL EVENT HANDLING
     ===================================== */
 
     document.addEventListener("click", event => {
         const target = event.target;
 
         if (!(target instanceof Element)) return;
+
+        /* OPEN SECTION */
 
         const openButton = target.closest("[data-open]");
 
@@ -1096,12 +1393,37 @@
             return;
         }
 
+        /* BACK BUTTON */
+
         const backButton = target.closest("[data-back]");
 
         if (backButton) {
-            backTo(backButton.dataset.back);
+            const destination = backButton.dataset.back;
+
+            if (destination === "teams") {
+                safeRender("Teams", renderTeams);
+            }
+
+            if (destination === "team") {
+                safeRender("Team detail", renderTeamDetail);
+            }
+
+            if (destination === "tournament") {
+                safeRender(
+                    "Tournament detail",
+                    renderTournamentDetail
+                );
+            }
+
+            if (destination === "players") {
+                safeRender("Players", renderPlayers);
+            }
+
+            showView(destination);
             return;
         }
+
+        /* TEAM */
 
         const teamButton = target.closest("[data-team]");
 
@@ -1110,12 +1432,18 @@
             return;
         }
 
+        /* TOURNAMENT */
+
         const tournamentButton = target.closest("[data-tournament]");
 
         if (tournamentButton) {
-            openTournament(tournamentButton.dataset.tournament);
+            openTournament(
+                tournamentButton.dataset.tournament
+            );
             return;
         }
+
+        /* MATCH */
 
         const matchButton = target.closest("[data-match]");
 
@@ -1123,6 +1451,8 @@
             openMatch(matchButton.dataset.match);
             return;
         }
+
+        /* PLAYER */
 
         const playerButton = target.closest("[data-player]");
 
@@ -1136,26 +1466,34 @@
     ===================================== */
 
     function initialize() {
-        // Сначала подключаем заставку и навигацию.
-        // Ошибки отрисовки не смогут заблокировать кнопку входа.
         initializeIntro();
+        initializeFooter();
 
-        // Каждый раздел запускается независимо.
         safeRender("Teams", renderTeams);
         safeRender("Overall", renderOverall);
         safeRender("Players", renderPlayers);
 
-        if (!$("#statsIntro")) {
-            document.body.classList.add("stats-entered");
-            showView("teams");
-        } else {
+        if ($("#statsIntro")) {
             showView("home");
+        } else {
+            showView("teams");
         }
 
-        console.log("[VANGUARD] Statistics system initialized.");
-        console.log(`[VANGUARD] ${MATCHES.length} match records loaded.`);
-        console.log(`[VANGUARD] ${Object.keys(TEAMS).length} teams loaded.`);
-        console.log(`[VANGUARD] ${getAllPlayerNames().length} players found.`);
+        console.log(
+            "[VANGUARD] Statistics system initialized."
+        );
+
+        console.log(
+            `[VANGUARD] ${MATCHES.length} match records loaded.`
+        );
+
+        console.log(
+            `[VANGUARD] ${Object.keys(TEAMS).length} teams loaded.`
+        );
+
+        console.log(
+            `[VANGUARD] ${getAllPlayerNames().length} players found.`
+        );
     }
 
     initialize();
