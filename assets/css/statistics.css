@@ -1,29 +1,35 @@
+
 /* =========================================
    VANGUARD ESPORTS
    STATISTICS PAGE
    Black / White / Silver
 ========================================= */
 
-/* Base */
+/* =========================================
+   BASE
+========================================= */
 
-.stats-page {
+.stats-page,
+.statistics-page {
     min-height: 100vh;
-    background: var(--black);
-    color: var(--white);
+    background: var(--black, #050505);
+    color: var(--white, #fff);
 }
 
-.stats-main {
+.stats-main,
+.statistics-main {
     width: min(1320px, calc(100% - 48px));
     margin: 0 auto;
     padding: 120px 0 100px;
 }
 
-.stats-heading {
+.stats-heading,
+.stats-main-heading {
     margin-bottom: 48px;
 }
 
 .stats-eyebrow {
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -32,7 +38,7 @@
 
 .stats-title {
     margin: 12px 0;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: clamp(48px, 8vw, 88px);
     font-weight: 800;
     line-height: .95;
@@ -41,7 +47,7 @@
 
 .stats-description {
     max-width: 600px;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 14px;
     line-height: 1.7;
 }
@@ -66,7 +72,213 @@
     }
 }
 
-/* Navigation */
+/* =========================================
+   INTRO SCREEN
+========================================= */
+
+.stats-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #050505;
+    color: #fff;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.stats-intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.stats-intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255,255,255,.09),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    width: min(600px, calc(100% - 40px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: introAppear 1s ease both;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro-logo {
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.035);
+    color: #fff;
+    font-family: var(--display, Arial, sans-serif);
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.intro-logo img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.intro-title {
+    margin: 0;
+    font-family: var(--display, Arial, sans-serif);
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.intro-subtitle {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.intro-line {
+    width: 75px;
+    height: 1px;
+    margin: 30px 0;
+    background: rgba(255,255,255,.55);
+}
+
+.intro-description {
+    max-width: 420px;
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.intro-enter {
+    min-width: 190px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 42px;
+    padding: 16px 25px;
+    border: 1px solid rgba(255,255,255,.45);
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.intro-enter:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #050505;
+}
+
+.intro-enter span {
+    font-size: 17px;
+    transition: transform .3s ease;
+}
+
+.intro-enter:hover span {
+    transform: translateX(5px);
+}
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.intro-background span {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255,255,255,.045);
+    transform: rotate(45deg);
+}
+
+.intro-background span:nth-child(1) {
+    top: -180px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+}
+
+.intro-background span:nth-child(2) {
+    right: -180px;
+    bottom: -180px;
+    width: 500px;
+    height: 500px;
+}
+
+.intro-background span:nth-child(3) {
+    top: 50%;
+    left: 50%;
+    width: 700px;
+    height: 700px;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* =========================================
+   PAGE CONTENT VISIBILITY
+========================================= */
+
+.stats-page-content {
+    min-height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.statistics-page.stats-entered .stats-page-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .stats-back {
     display: inline-flex;
@@ -76,7 +288,7 @@
     padding: 10px 0;
     border: 0;
     background: none;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -84,26 +296,30 @@
 }
 
 .stats-back:hover {
-    color: var(--white);
+    color: var(--white, #fff);
 }
 
 .stats-section-title {
     margin: 0 0 24px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 34px;
     font-weight: 700;
     text-transform: uppercase;
 }
 
-/* Main menu */
+/* =========================================
+   MAIN MENU
+========================================= */
 
-.stats-menu-grid {
+.stats-menu-grid,
+.stats-home-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
 }
 
-.stats-menu-card {
+.stats-menu-card,
+.stats-home-grid button {
     position: relative;
     min-height: 230px;
     display: flex;
@@ -111,29 +327,36 @@
     justify-content: flex-end;
     padding: 28px;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: linear-gradient(145deg, #171717, #080808);
-    color: var(--white);
+    color: var(--white, #fff);
     text-align: left;
     cursor: pointer;
     transition: border-color .3s ease, transform .3s ease;
 }
 
-.stats-menu-card::before {
+.stats-menu-card::before,
+.stats-home-grid button::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.07));
+    background: linear-gradient(
+        135deg,
+        transparent 40%,
+        rgba(255,255,255,.07)
+    );
     opacity: 0;
     transition: opacity .3s ease;
 }
 
-.stats-menu-card:hover {
+.stats-menu-card:hover,
+.stats-home-grid button:hover {
     transform: translateY(-5px);
     border-color: rgba(255,255,255,.45);
 }
 
-.stats-menu-card:hover::before {
+.stats-menu-card:hover::before,
+.stats-home-grid button:hover::before {
     opacity: 1;
 }
 
@@ -142,45 +365,51 @@
     top: 22px;
     right: 24px;
     color: #555;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 38px;
     font-weight: 700;
 }
 
-.stats-menu-card h3 {
+.stats-menu-card h3,
+.stats-home-grid button h3 {
     position: relative;
     margin: 0 0 8px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 30px;
     text-transform: uppercase;
 }
 
-.stats-menu-card p {
+.stats-menu-card p,
+.stats-home-grid button p {
     position: relative;
     margin: 0;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 12px;
     line-height: 1.6;
 }
 
-/* Team cards */
+/* =========================================
+   TEAM SELECTION
+========================================= */
 
-.stats-team-grid {
+.stats-team-grid,
+.team-select-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .stats-team-card {
     position: relative;
-    min-height: 150px;
+    min-height: 190px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 24px;
-    border: 1px solid var(--line);
+    padding: 26px;
+    overflow: hidden;
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
-    color: var(--white);
+    color: var(--white, #fff);
     text-align: left;
     cursor: pointer;
     transition: .3s ease;
@@ -193,19 +422,125 @@
 
 .stats-team-card h3 {
     margin: 0;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 32px;
     text-transform: uppercase;
 }
 
 .stats-team-card span {
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-/* Overview */
+/* New team card design */
+
+.team-select-grid .stats-team-card {
+    min-height: 250px;
+    padding: 28px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.075), transparent 55%),
+        #0c0c0c;
+}
+
+.team-select-grid .stats-team-card::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -100px;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,.07);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.team-select-grid .stats-team-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,.55);
+    background-color: #151515;
+}
+
+.stats-team-card-index {
+    position: relative;
+    z-index: 1;
+    color: #777 !important;
+    font-size: 10px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.stats-team-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.stats-team-card-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #999 !important;
+    font-size: 9px !important;
+    font-weight: 700;
+    letter-spacing: 3px !important;
+}
+
+.team-select-grid .stats-team-card h3 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: 1px;
+}
+
+.stats-team-card-roster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.stats-team-card-roster span {
+    padding: 6px 9px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.035);
+    color: #aaa !important;
+    font-size: 9px !important;
+    letter-spacing: .5px !important;
+}
+
+.stats-team-card-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+}
+
+.stats-team-card-footer > span:first-child {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.stats-team-card-arrow {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    font-size: 17px;
+    transition: .3s ease;
+}
+
+.stats-team-card:hover .stats-team-card-arrow {
+    background: #fff;
+    color: #050505;
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
 
 .stats-overview {
     display: grid;
@@ -216,14 +551,14 @@
 
 .stats-number-card {
     padding: 22px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
 }
 
 .stats-number-card span {
     display: block;
     margin-bottom: 12px;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -231,12 +566,14 @@
 
 .stats-number-card strong {
     display: block;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 42px;
     font-weight: 700;
 }
 
-/* Tournament list */
+/* =========================================
+   TOURNAMENT LIST
+========================================= */
 
 .stats-tournament-list {
     display: grid;
@@ -249,9 +586,9 @@
     justify-content: space-between;
     gap: 20px;
     padding: 22px 24px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
-    color: var(--white);
+    color: var(--white, #fff);
     text-align: left;
     cursor: pointer;
     transition: .3s ease;
@@ -264,25 +601,27 @@
 
 .stats-tournament-card h3 {
     margin: 0 0 7px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 25px;
     text-transform: uppercase;
 }
 
 .stats-tournament-card p {
     margin: 0;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 11px;
 }
 
 .stats-tournament-result {
     flex-shrink: 0;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 28px;
     font-weight: 700;
 }
 
-/* Match cards */
+/* =========================================
+   MATCH CARDS
+========================================= */
 
 .stats-match-list {
     display: grid;
@@ -295,9 +634,9 @@
     align-items: center;
     gap: 20px;
     padding: 24px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
-    color: var(--white);
+    color: var(--white, #fff);
     cursor: pointer;
     transition: .3s ease;
 }
@@ -318,18 +657,18 @@
 }
 
 .stats-match-team strong {
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 23px;
     text-transform: uppercase;
 }
 
 .stats-match-team span {
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 11px;
 }
 
 .stats-match-score {
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 34px;
     font-weight: 800;
     white-space: nowrap;
@@ -338,7 +677,7 @@
 .stats-match-status {
     display: inline-block;
     margin-top: 12px;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -352,7 +691,9 @@
     color: #858585;
 }
 
-/* Match details */
+/* =========================================
+   MATCH DETAILS
+========================================= */
 
 .stats-match-header {
     display: flex;
@@ -361,31 +702,33 @@
     gap: 24px;
     margin-bottom: 30px;
     padding: 30px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: linear-gradient(135deg, #191919, #090909);
 }
 
 .stats-match-header h2 {
     margin: 0 0 10px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: clamp(28px, 5vw, 48px);
     text-transform: uppercase;
 }
 
 .stats-match-header p {
     margin: 0;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 12px;
 }
 
 .stats-match-header-score {
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: clamp(38px, 6vw, 64px);
     font-weight: 800;
     white-space: nowrap;
 }
 
-/* Maps */
+/* =========================================
+   MAPS
+========================================= */
 
 .stats-maps-list {
     display: grid;
@@ -395,7 +738,7 @@
 .stats-map-card {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
 }
 
@@ -428,7 +771,7 @@
 
 .stats-map-visual h3 {
     margin: 0;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 46px;
     font-weight: 800;
     text-transform: uppercase;
@@ -447,7 +790,7 @@
     right: 28px;
     bottom: 28px;
     z-index: 2;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 42px;
     font-weight: 800;
 }
@@ -463,12 +806,12 @@
     gap: 15px;
     margin-bottom: 20px;
     padding: 14px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: rgba(255,255,255,.025);
 }
 
 .stats-map-mvp span {
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -478,7 +821,9 @@
     font-size: 13px;
 }
 
-/* Player tables */
+/* =========================================
+   PLAYER TABLES
+========================================= */
 
 .stats-table-wrap {
     width: 100%;
@@ -495,7 +840,7 @@
 .stats-table th {
     padding: 13px 12px;
     border-bottom: 1px solid rgba(255,255,255,.2);
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -505,7 +850,7 @@
 
 .stats-table td {
     padding: 15px 12px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line, rgba(255,255,255,.12));
     font-size: 12px;
     white-space: nowrap;
 }
@@ -523,7 +868,7 @@
 }
 
 .stats-table .stats-player-name {
-    color: var(--white);
+    color: var(--white, #fff);
     cursor: pointer;
 }
 
@@ -531,7 +876,9 @@
     text-decoration: underline;
 }
 
-/* Player cards */
+/* =========================================
+   PLAYER CARDS
+========================================= */
 
 .stats-player-grid {
     display: grid;
@@ -541,9 +888,9 @@
 
 .stats-player-card {
     padding: 22px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
-    color: var(--white);
+    color: var(--white, #fff);
     text-align: left;
     cursor: pointer;
     transition: .3s ease;
@@ -556,24 +903,26 @@
 
 .stats-player-card h3 {
     margin: 0 0 8px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 25px;
 }
 
 .stats-player-card p {
     margin: 0;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 11px;
 }
 
 .stats-player-card strong {
     display: block;
     margin-top: 20px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 32px;
 }
 
-/* Player profile */
+/* =========================================
+   PLAYER PROFILE
+========================================= */
 
 .stats-profile {
     display: grid;
@@ -583,20 +932,20 @@
 
 .stats-profile-main {
     padding: 28px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: linear-gradient(145deg, #191919, #090909);
 }
 
 .stats-profile-main h2 {
     margin: 0 0 8px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 38px;
     text-transform: uppercase;
 }
 
 .stats-profile-main p {
     margin: 0;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 12px;
 }
 
@@ -607,25 +956,27 @@
 
 .stats-profile-stat {
     padding: 20px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
     background: #101010;
 }
 
 .stats-profile-stat span {
     display: block;
     margin-bottom: 8px;
-    color: var(--silver);
+    color: var(--silver, #aaa);
     font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 .stats-profile-stat strong {
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 30px;
 }
 
-/* Overall statistics */
+/* =========================================
+   OVERALL STATISTICS
+========================================= */
 
 .stats-overall-section {
     margin-top: 40px;
@@ -633,25 +984,27 @@
 
 .stats-overall-section h3 {
     margin: 0 0 18px;
-    font-family: var(--display);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 27px;
     text-transform: uppercase;
 }
 
-/* Empty states */
+/* =========================================
+   EMPTY STATES
+========================================= */
 
 .stats-empty {
     padding: 50px 24px;
     border: 1px dashed rgba(255,255,255,.2);
-    color: var(--silver);
+    color: var(--silver, #aaa);
     text-align: center;
 }
 
 .stats-empty strong {
     display: block;
     margin-bottom: 10px;
-    color: var(--white);
-    font-family: var(--display);
+    color: var(--white, #fff);
+    font-family: var(--display, Arial, sans-serif);
     font-size: 25px;
     text-transform: uppercase;
 }
@@ -662,14 +1015,16 @@
     line-height: 1.7;
 }
 
-/* Labels */
+/* =========================================
+   LABELS
+========================================= */
 
 .stats-label {
     display: inline-flex;
     align-items: center;
     padding: 6px 9px;
-    border: 1px solid var(--line);
-    color: var(--silver);
+    border: 1px solid var(--line, rgba(255,255,255,.12));
+    color: var(--silver, #aaa);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -685,11 +1040,14 @@
     color: #929292;
 }
 
-/* Responsive */
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
 
 @media (max-width: 900px) {
-    .stats-menu-grid {
-        grid-template-columns: 1fr 1fr;
+    .stats-menu-grid,
+    .stats-home-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .stats-overview {
@@ -705,13 +1063,19 @@
     }
 }
 
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
 @media (max-width: 600px) {
-    .stats-main {
+    .stats-main,
+    .statistics-main {
         width: calc(100% - 32px);
         padding: 95px 0 65px;
     }
 
-    .stats-heading {
+    .stats-heading,
+    .stats-main-heading {
         margin-bottom: 32px;
     }
 
@@ -724,17 +1088,29 @@
     }
 
     .stats-menu-grid,
+    .stats-home-grid,
     .stats-team-grid,
+    .team-select-grid,
     .stats-player-grid {
         grid-template-columns: 1fr;
     }
 
-    .stats-menu-card {
+    .stats-menu-card,
+    .stats-home-grid button {
         min-height: 170px;
     }
 
     .stats-menu-card h3 {
         font-size: 26px;
+    }
+
+    .team-select-grid .stats-team-card {
+        min-height: 220px;
+        padding: 23px;
+    }
+
+    .team-select-grid .stats-team-card h3 {
+        font-size: 32px;
     }
 
     .stats-overview {
@@ -815,18 +1191,43 @@
     .stats-section-title {
         font-size: 29px;
     }
+
+    .intro-logo {
+        width: 82px;
+        height: 82px;
+        margin-bottom: 27px;
+    }
+
+    .intro-title {
+        font-size: 42px;
+        letter-spacing: 3px;
+    }
+
+    .intro-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .intro-description {
+        font-size: 12px;
+    }
+
+    .intro-enter {
+        margin-top: 32px;
+    }
 }
 
-/* Reduced motion */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .stats-view,
-    .stats-menu-card,
-    .stats-team-card,
-    .stats-tournament-card,
-    .stats-match-card,
-    .stats-player-card {
-        animation: none;
-        transition: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
-  }
+}
