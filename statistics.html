@@ -4,603 +4,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050505">
 
     <title>Статистика — VANGUARD ESPORTS</title>
 
     <meta
         name="description"
-        content="Официальная статистическая база Vanguard Esports. Составы, матчи, турниры и игроки."
+        content="Официальная статистика Vanguard Esports. Результаты матчей, турниры, показатели составов и профили игроков."
     >
 
-    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#050505">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/statistics.css?v=20261203-3">
+    <link rel="stylesheet" href="assets/css/statistics.css?v=20261203-4">
 </head>
 
 <body class="statistics-page">
 
-    <!-- =====================================
-         STATISTICS INTRO
-    ====================================== -->
+    <!-- BACKGROUND -->
 
-    <div class="stats-intro" id="statsIntro">
+    <div class="background-scene" aria-hidden="true">
+        <div class="scene-gradient"></div>
+        <div class="scene-grid"></div>
+        <div class="scene-light"></div>
+        <div class="scene-ring"></div>
+        <div class="scene-particles"></div>
+    </div>
 
-        <div class="intro-content">
+    <!-- INTRO -->
 
-            <div class="intro-logo">
-                VT
-            </div>
+    <section class="stats-intro" id="statsIntro">
+        <div class="stats-intro-content">
 
-            <h1 class="intro-title">
-                VANGUARD
+            <div class="stats-intro-logo">VT</div>
+
+            <span class="stats-intro-eyebrow">
+                VANGUARD ESPORTS / OFFICIAL DATABASE
+            </span>
+
+            <h1>
+                STATISTICS<span>.</span>
             </h1>
 
-            <div class="intro-subtitle">
-                ESPORTS STATISTICS DATABASE
-            </div>
+            <div class="stats-intro-line"></div>
 
-            <div class="intro-line"></div>
-
-            <p class="intro-description">
-                Официальная статистическая база организации
+            <p>
+                Официальная статистическая база
+                Vanguard Esports
             </p>
 
             <button
-                class="intro-enter"
+                class="stats-intro-button"
                 id="introEnter"
                 type="button"
             >
-                ВОЙТИ В БАЗУ ДАННЫХ
-                <span>↗</span>
+                <span>ОТКРЫТЬ СТАТИСТИКУ</span>
+                <span aria-hidden="true">↗</span>
             </button>
 
         </div>
 
-        <div class="intro-background" aria-hidden="true">
+        <div class="stats-intro-background" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
         </div>
+    </section>
 
-    </div>
-
-
-    <!-- =====================================
-         MAIN CONTENT
-    ====================================== -->
+    <!-- MAIN PAGE -->
 
     <div class="stats-page-content">
 
-        <div class="page-shell">
+        <!-- HEADER -->
 
-
-            <!-- =================================
-                 HEADER
-            ================================== -->
-
-            <header class="site-header">
+        <header class="topbar">
+            <div class="page-shell topbar-inner">
 
                 <a
+                    class="brand"
                     href="index.html"
-                    class="logo"
                     aria-label="Vanguard Esports — главная"
                 >
+                    <span class="brand-logo">VT</span>
 
-                    <span class="logo-mark">
-                        VT
-                    </span>
-
-                    <span class="logo-text">
-                        VANGUARD
+                    <span class="brand-text">
+                        <strong>VANGUARD</strong>
                         <small>ESPORTS</small>
                     </span>
-
                 </a>
 
+                <div class="topbar-center">
+                    <span>OFFICIAL STATISTICS DATABASE</span>
+                </div>
 
                 <button
                     class="menu-button"
                     id="menuButton"
                     type="button"
                     aria-label="Открыть меню"
-                    aria-controls="menuOverlay"
                     aria-expanded="false"
                 >
                     <span></span>
                     <span></span>
                 </button>
 
-
-                <nav
-                    class="navigation"
-                    id="navigation"
-                    aria-label="Основная навигация"
-                >
-
-                    <a href="index.html">
-                        Главная
-                    </a>
-
-                    <a href="teams.html">
-                        Составы
-                    </a>
-
-                    <a href="matches.html">
-                        Матчи
-                    </a>
-
-                    <a href="news.html">
-                        Новости
-                    </a>
-
-                    <a
-                        href="statistics.html"
-                        class="active"
-                        aria-current="page"
-                    >
-                        Статистика
-                    </a>
-
-                    <a href="about.html">
-                        О нас
-                    </a>
-
-                </nav>
-
-            </header>
-
-
-            <!-- =================================
-                 MOBILE NAVIGATION
-            ================================== -->
-
-            <div
-                class="menu-overlay"
-                id="menuOverlay"
-                aria-hidden="true"
-            >
-
-                <nav
-                    class="mobile-navigation"
-                    aria-label="Мобильная навигация"
-                >
-
-                    <a href="index.html">
-                        Главная
-                    </a>
-
-                    <a href="teams.html">
-                        Составы
-                    </a>
-
-                    <a href="matches.html">
-                        Матчи
-                    </a>
-
-                    <a href="news.html">
-                        Новости
-                    </a>
-
-                    <a href="statistics.html">
-                        Статистика
-                    </a>
-
-                    <a href="about.html">
-                        О нас
-                    </a>
-
-                </nav>
-
             </div>
-
-
-            <!-- =================================
-                 MAIN
-            ================================== -->
-
-            <main class="statistics-main">
-
-
-                <!-- =================================
-                     PAGE HEADING
-                ================================== -->
-
-                <div class="stats-main-heading">
-
-                    <span class="stats-eyebrow">
-                        VANGUARD ESPORTS / DATA CENTER
-                    </span>
-
-                    <h1 class="stats-title">
-                        STATISTICS
-                    </h1>
-
-                    <p class="stats-description">
-                        Официальная статистика Vanguard Esports
-                    </p>
-
-                </div>
-
-
-                <!-- =================================
-                     HOME
-                ================================== -->
-
-                <section
-                    id="stats-home"
-                    class="stats-view"
-                    aria-label="Главная база данных"
-                >
-
-                    <div class="stats-heading">
-
-                        <span class="stats-eyebrow">
-                            DATABASE / NAVIGATION
-                        </span>
-
-                        <h2 class="stats-title">
-                            БАЗА ДАННЫХ
-                        </h2>
-
-                        <p class="stats-description">
-                            Статистика организации, составов и игроков
-                        </p>
-
-                    </div>
-
-
-                    <div class="stats-home-grid">
-
-                        <button
-                            data-open="teams"
-                            type="button"
-                        >
-
-                            <span>
-                                01 / ROSTERS
-                            </span>
-
-                            <strong>
-                                СОСТАВЫ
-                            </strong>
-
-                            <span>
-                                ↗
-                            </span>
-
-                        </button>
-
-
-                        <button
-                            data-open="overall"
-                            type="button"
-                        >
-
-                            <span>
-                                02 / ORGANIZATION
-                            </span>
-
-                            <strong>
-                                ОБЩАЯ
-                            </strong>
-
-                            <span>
-                                ↗
-                            </span>
-
-                        </button>
-
-
-                        <button
-                            data-open="players"
-                            type="button"
-                        >
-
-                            <span>
-                                03 / PLAYERS
-                            </span>
-
-                            <strong>
-                                ИГРОКИ
-                            </strong>
-
-                            <span>
-                                ↗
-                            </span>
-
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                <!-- =================================
-                     TEAMS
-                ================================== -->
-
-                <section
-                    id="stats-teams"
-                    class="stats-view"
-                    aria-label="Составы Vanguard"
-                >
-
-                    <div class="stats-heading">
-
-                        <span class="stats-eyebrow">
-                            VANGUARD / ROSTER DATABASE
-                        </span>
-
-                        <h2 class="stats-title">
-                            СОСТАВЫ
-                        </h2>
-
-                        <p class="stats-description">
-                            Выберите состав, чтобы просмотреть его результаты,
-                            турниры и индивидуальную статистику игроков.
-                        </p>
-
-                    </div>
-
-
-                    <div
-                        id="team-list"
-                        class="team-select-grid"
-                    ></div>
-
-
-                    <div class="stats-bottom-navigation">
-
-                        <button
-                            data-back="home"
-                            type="button"
-                        >
-                            ← НАЗАД
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                <!-- =================================
-                     TEAM DETAIL
-                ================================== -->
-
-                <section
-                    id="stats-team"
-                    class="stats-view"
-                    aria-label="Статистика состава"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="teams"
-                            type="button"
-                        >
-                            ← ВСЕ СОСТАВЫ
-                        </button>
-
-                    </div>
-
-
-                    <div id="team-detail"></div>
-
-                </section>
-
-
-                <!-- =================================
-                     TOURNAMENT DETAIL
-                ================================== -->
-
-                <section
-                    id="stats-tournament"
-                    class="stats-view"
-                    aria-label="Статистика турнира"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="team"
-                            type="button"
-                        >
-                            ← К СОСТАВУ
-                        </button>
-
-                    </div>
-
-
-                    <div id="tournament-detail"></div>
-
-                </section>
-
-
-                <!-- =================================
-                     MATCH DETAIL
-                ================================== -->
-
-                <section
-                    id="stats-match"
-                    class="stats-view"
-                    aria-label="Статистика матча"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="tournament"
-                            type="button"
-                        >
-                            ← К ТУРНИРУ
-                        </button>
-
-                    </div>
-
-
-                    <div id="match-detail"></div>
-
-                </section>
-
-
-                <!-- =================================
-                     OVERALL STATISTICS
-                ================================== -->
-
-                <section
-                    id="stats-overall"
-                    class="stats-view"
-                    aria-label="Общая статистика организации"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="home"
-                            type="button"
-                        >
-                            ← В БАЗУ ДАННЫХ
-                        </button>
-
-                    </div>
-
-
-                    <div id="overall-detail"></div>
-
-                </section>
-
-
-                <!-- =================================
-                     PLAYERS
-                ================================== -->
-
-                <section
-                    id="stats-players"
-                    class="stats-view"
-                    aria-label="База игроков"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="home"
-                            type="button"
-                        >
-                            ← В БАЗУ ДАННЫХ
-                        </button>
-
-                    </div>
-
-
-                    <div id="players-detail"></div>
-
-                </section>
-
-
-                <!-- =================================
-                     PLAYER PROFILE
-                ================================== -->
-
-                <section
-                    id="stats-player"
-                    class="stats-view"
-                    aria-label="Профиль игрока"
-                >
-
-                    <div class="stats-navigation">
-
-                        <button
-                            data-back="players"
-                            type="button"
-                        >
-                            ← К СПИСКУ ИГРОКОВ
-                        </button>
-
-                    </div>
-
-
-                    <div id="player-detail"></div>
-
-                </section>
-
-
-            </main>
-
-
-            <!-- =====================================
-                 FOOTER
-            ====================================== -->
-
-            <footer class="site-footer">
-
-
-                <div class="footer-main">
-
-                    <div class="footer-brand">
-
-                        <span class="footer-logo">
-                            VT
-                        </span>
-
-                        <div>
-
-                            <strong>
-                                VANGUARD ESPORTS
-                            </strong>
-
-                            <p>
-                                MORE THAN A TEAM.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="footer-description">
-                        Официальная статистическая база Vanguard Esports.
-                    </div>
-
-                </div>
-
-
-                <div class="footer-bottom">
-
-                    <span>
-                        ©
-                        <span id="currentYear">2026</span>
-                        VANGUARD ESPORTS
-                    </span>
-
-                    <span>
-                        STATISTICS DATABASE
-                    </span>
-
-                </div>
-
-
-            </footer>
-
+        </header>
+
+        <!-- NAVIGATION OVERLAY -->
+
+        <div class="menu-overlay" id="menuOverlay">
+
+            <nav
+                class="overlay-navigation"
+                aria-label="Основная навигация"
+            >
+                <a href="index.html">ГЛАВНАЯ</a>
+                <a href="teams.html">СОСТАВЫ</a>
+                <a href="matches.html">МАТЧИ</a>
+                <a href="news.html">НОВОСТИ</a>
+                <a href="statistics.html" class="active">СТАТИСТИКА</a>
+                <a href="about.html">О НАС</a>
+            </nav>
+
+            <div class="stats-menu-caption">
+                VANGUARD ESPORTS / MORE THAN A TEAM
+            </div>
 
         </div>
 
+        <!-- MAIN CONTENT -->
+
+        <main class="statistics-main">
+            <div class="page-shell">
+
+                <!-- PAGE HEADING -->
+
+                <section class="stats-main-heading">
+                    <div class="stats-heading-topline">
+                        <span>VANGUARD ESPORTS</span>
+                        <span>EST. 2026</span>
+                    </div>
+
+                    <span class="stats-eyebrow">
+                        OFFICIAL PERFORMANCE DATABASE
+                    </span>
+
+                    <h1 class="stats-title">
+                        STATISTICS<span>.</span>
+                    </h1>
+
+                    <p class="stats-description">
+                        Статистика организации, результаты матчей,
+                        история выступлений составов и индивидуальные
+                        показатели игроков.
+                    </p>
+                </section>
+
+                <!-- STATISTICS VIEWS -->
+
+                <div class="stats-views">
+
+                    <!-- HOME -->
+
+                    <section
+                        class="stats-view active"
+                        id="stats-home"
+                    >
+
+                        <div class="stats-section-heading">
+                            <div>
+                                <span class="stats-eyebrow">
+                                    DATABASE NAVIGATION
+                                </span>
+
+                                <h2>РАЗДЕЛЫ</h2>
+                            </div>
+
+                            <span class="stats-section-index">01 / 04</span>
+                        </div>
+
+                        <div class="stats-home-grid">
+
+                            <button
+                                class="stats-home-card"
+                                data-open="teams"
+                                type="button"
+                            >
+                                <span class="stats-home-card-index">01</span>
+
+                                <span class="stats-home-card-content">
+                                    <small>TEAM PERFORMANCE</small>
+                                    <strong>СОСТАВЫ</strong>
+                                    <span>
+                                        Статистика команд и турниров
+                                    </span>
+                                </span>
+
+                                <span class="stats-home-card-arrow">↗</span>
+                            </button>
+
+                            <button
+                                class="stats-home-card"
+                                data-open="overall"
+                                type="button"
+                            >
+                                <span class="stats-home-card-index">02</span>
+
+                                <span class="stats-home-card-content">
+                                    <small>ORGANIZATION DATA</small>
+                                    <strong>ОБЩАЯ СТАТИСТИКА</strong>
+                                    <span>
+                                        Сводные показатели Vanguard
+                                    </span>
+                                </span>
+
+                                <span class="stats-home-card-arrow">↗</span>
+                            </button>
+
+                            <button
+                                class="stats-home-card"
+                                data-open="players"
+                                type="button"
+                            >
+                                <span class="stats-home-card-index">03</span>
+
+                                <span class="stats-home-card-content">
+                                    <small>PLAYER DATABASE</small>
+                                    <strong>ИГРОКИ</strong>
+                                    <span>
+                                        Индивидуальные профили и показатели
+                                    </span>
+                                </span>
+
+                                <span class="stats-home-card-arrow">↗</span>
+                            </button>
+
+                        </div>
+
+                        <div class="stats-home-bottom">
+                            <span>MORE THAN A TEAM</span>
+                            <span>VANGUARD / STATISTICS</span>
+                        </div>
+
+                    </section>
+
+                    <!-- TEAMS -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-teams"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="home" type="button">
+                                <span>←</span> НАЗАД
+                            </button>
+                        </div>
+
+                        <div class="stats-section-heading">
+                            <div>
+                                <span class="stats-eyebrow">
+                                    VANGUARD / TEAM DATABASE
+                                </span>
+
+                                <h2>СОСТАВЫ</h2>
+
+                                <p>
+                                    Выберите состав, чтобы изучить
+                                    его статистику и результаты.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="stats-team-grid"
+                            id="team-list"
+                        ></div>
+                    </section>
+
+                    <!-- TEAM DETAIL -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-team"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="teams" type="button">
+                                <span>←</span> К СОСТАВАМ
+                            </button>
+                        </div>
+
+                        <div id="team-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="teams" type="button">
+                                ← ВСЕ СОСТАВЫ
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- TOURNAMENT DETAIL -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-tournament"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="team" type="button">
+                                <span>←</span> К СОСТАВУ
+                            </button>
+                        </div>
+
+                        <div id="tournament-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="team" type="button">
+                                ← К СОСТАВУ
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- MATCH DETAIL -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-match"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="tournament" type="button">
+                                <span>←</span> К ТУРНИРУ
+                            </button>
+                        </div>
+
+                        <div id="match-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="tournament" type="button">
+                                ← К ТУРНИРУ
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- OVERALL -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-overall"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="home" type="button">
+                                <span>←</span> НАЗАД
+                            </button>
+                        </div>
+
+                        <div id="overall-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="home" type="button">
+                                ← ГЛАВНАЯ СТАТИСТИКИ
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- PLAYERS -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-players"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="home" type="button">
+                                <span>←</span> НАЗАД
+                            </button>
+                        </div>
+
+                        <div id="players-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="home" type="button">
+                                ← ГЛАВНАЯ СТАТИСТИКИ
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- PLAYER PROFILE -->
+
+                    <section
+                        class="stats-view"
+                        id="stats-player"
+                    >
+                        <div class="stats-navigation">
+                            <button data-back="players" type="button">
+                                <span>←</span> К ИГРОКАМ
+                            </button>
+                        </div>
+
+                        <div id="player-detail"></div>
+
+                        <div class="stats-bottom-navigation">
+                            <button data-back="players" type="button">
+                                ← К СПИСКУ ИГРОКОВ
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+
+        <footer class="footer stats-footer">
+            <div class="page-shell">
+
+                <div class="footer-main">
+
+                    <a
+                        class="footer-brand"
+                        href="index.html"
+                        aria-label="Vanguard Esports"
+                    >
+                        <span class="footer-brand-logo">VT</span>
+
+                        <span class="footer-brand-text">
+                            <strong>VANGUARD</strong>
+                            <small>ESPORTS</small>
+                        </span>
+                    </a>
+
+                    <div class="footer-description">
+                        Независимая киберспортивная организация.
+                        More Than A Team.
+                    </div>
+
+                    <div class="stats-footer-label">
+                        OFFICIAL STATISTICS
+                    </div>
+
+                </div>
+
+                <div class="footer-bottom">
+                    <span>
+                        © <span id="currentYear">2026</span>
+                        VANGUARD ESPORTS
+                    </span>
+
+                    <span>MORE THAN A TEAM</span>
+                </div>
+
+            </div>
+        </footer>
+
     </div>
 
-
-    <!-- =====================================
-         SCRIPTS
-    ====================================== -->
+    <!-- SCRIPTS -->
 
     <script src="assets/js/main.js"></script>
     <script src="assets/js/statistics-data.js"></script>
