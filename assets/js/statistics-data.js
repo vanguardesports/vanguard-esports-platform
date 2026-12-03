@@ -1,3 +1,4 @@
+
 /* =========================================
    VANGUARD ESPORTS
    STATISTICS DATABASE
@@ -71,7 +72,6 @@ window.VANGUARD_STATISTICS = {
             outcome: "win",
 
             maps: [
-
                 {
                     name: "Ancient",
                     score: "13:1",
@@ -130,7 +130,6 @@ window.VANGUARD_STATISTICS = {
                     note: "Техническая победа Vanguard Academy",
                     players: []
                 }
-
             ]
         },
 
@@ -145,7 +144,6 @@ window.VANGUARD_STATISTICS = {
             outcome: "loss",
 
             maps: [
-
                 {
                     name: "Nuke",
                     score: "5:13",
@@ -251,7 +249,6 @@ window.VANGUARD_STATISTICS = {
                         }
                     ]
                 }
-
             ]
         },
 
@@ -332,7 +329,6 @@ window.VANGUARD_STATISTICS = {
             outcome: "win",
 
             maps: [
-
                 {
                     name: "Cache",
                     score: "13:8",
@@ -530,11 +526,178 @@ window.VANGUARD_STATISTICS = {
                         }
                     ]
                 }
+            ]
+        },
 
+        /* =====================================
+           UNITED — EGX LEAGUE
+           SEMIFINAL: DROPDEAD
+        ===================================== */
+
+        {
+            id: "united-egx-2",
+            team: "united",
+            name: "EGX League",
+            stage: "1/2 финала",
+            date: "2026-12-02",
+            opponent: "DropDead",
+            result: "0:2",
+            outcome: "loss",
+
+            maps: [
+                {
+                    name: "Ancient",
+                    score: "3:13",
+                    outcome: "loss",
+
+                    players: [
+                        {
+                            name: "fe1nzz_",
+                            kills: 15,
+                            deaths: 11,
+                            assists: 3,
+                            rating: 1.42,
+                            adr: 110,
+                            kast: 75,
+                            hs: 53,
+                            impact: 36
+                        },
+                        {
+                            name: "mao_mao",
+                            kills: 12,
+                            deaths: 13,
+                            assists: 4,
+                            rating: 1.17,
+                            adr: 87,
+                            kast: 81,
+                            hs: 67,
+                            impact: 28
+                        },
+                        {
+                            name: "Sos1ska",
+                            kills: 10,
+                            deaths: 14,
+                            assists: 5,
+                            rating: 0.92,
+                            adr: 65,
+                            kast: 75,
+                            hs: 20,
+                            impact: 22
+                        },
+                        {
+                            name: "Hatr1",
+                            kills: 8,
+                            deaths: 12,
+                            assists: 1,
+                            rating: 0.70,
+                            adr: 43,
+                            kast: 63,
+                            hs: 63,
+                            impact: 14
+                        },
+                        {
+                            name: "Vanil4k",
+                            kills: 2,
+                            deaths: 13,
+                            assists: 2,
+                            rating: 0.12,
+                            adr: 21,
+                            kast: 38,
+                            hs: 0,
+                            impact: 0
+                        }
+                    ]
+                },
+
+                {
+                    name: "Nuke",
+                    score: "10:13",
+                    outcome: "loss",
+                    mvp: "fe1nzz_",
+                    mvpRating: 1.69,
+
+                    players: [
+                        {
+                            name: "fe1nzz_",
+                            kills: 26,
+                            deaths: 14,
+                            assists: 3,
+                            rating: 1.69,
+                            adr: 111,
+                            kast: 83,
+                            hs: 62,
+                            impact: 38
+                        },
+                        {
+                            name: "Sos1ska",
+                            kills: 20,
+                            deaths: 17,
+                            assists: 5,
+                            rating: 1.23,
+                            adr: 88,
+                            kast: 70,
+                            hs: 45,
+                            impact: 28
+                        },
+                        {
+                            name: "Vanil4k",
+                            kills: 13,
+                            deaths: 18,
+                            assists: 5,
+                            rating: 0.91,
+                            adr: 68,
+                            kast: 74,
+                            hs: 38,
+                            impact: 16
+                        },
+                        {
+                            name: "mao_mao",
+                            kills: 9,
+                            deaths: 10,
+                            assists: 1,
+                            rating: 0.59,
+                            adr: 33,
+                            kast: 43,
+                            hs: 56,
+                            impact: 8
+                        },
+                        {
+                            name: "Hatr1",
+                            kills: 9,
+                            deaths: 23,
+                            assists: 5,
+                            rating: 0.49,
+                            adr: 58,
+                            kast: 57,
+                            hs: 44,
+                            impact: 9
+                        }
+                    ]
+                }
             ]
         }
-
     ],
+
+    /* =====================================
+       UPCOMING MATCHES
+    ===================================== */
+
+    upcomingMatches: [
+        {
+            id: "united-muncia-2026-12-05",
+            team: "united",
+            opponent: "MUNCIA TEAM",
+            tournament: "EGX League",
+            date: "2026-12-05",
+            time: null,
+            stage: null,
+            status: "upcoming"
+        }
+    ],
+
+    /* =====================================
+       MAP IMAGES
+    ===================================== */
 
     mapImages: {
         Ancient: "assets/images/maps/ancient.jpg",
