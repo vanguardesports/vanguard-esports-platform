@@ -2,6 +2,7 @@
 /* =========================================
    VANGUARD ESPORTS
    STATISTICS DATABASE
+   Updated: 2026-12-05
 ========================================= */
 
 window.VANGUARD_STATISTICS = {
@@ -14,7 +15,7 @@ window.VANGUARD_STATISTICS = {
                 "l1nex",
                 "rodyaipoteka",
                 "QweeZ",
-                "LunariX",
+                "LunarX",
                 "ShArikS"
             ]
         },
@@ -285,6 +286,240 @@ window.VANGUARD_STATISTICS = {
         },
 
         /* =====================================
+           ACADEMY — EGX LEAGUE
+           GRAND FINAL — CHAMPIONS
+        ===================================== */
+
+        {
+            id: "academy-egx-3",
+            team: "academy",
+            name: "EGX League",
+            stage: "Финал",
+            date: "2026-12-04",
+            opponent: "DropDead",
+            result: "3:0",
+            outcome: "win",
+            champion: true,
+
+            note: "Vanguard Academy стала чемпионом EGX League. Команда заранее разобрала демо DropDead против Vanguard United и подготовила veto.",
+
+            veto: {
+                banned: ["Inferno"],
+                picked: ["Ancient", "Dust2", "Anubis"],
+                remaining: ["Nuke", "Mirage"],
+                note: "Nuke оставался комфортным запасным пиком Vanguard Academy, Mirage — резервной решающей картой."
+            },
+
+            maps: [
+
+                /* ANCIENT — 13:5 */
+
+                {
+                    name: "Ancient",
+                    score: "13:5",
+                    outcome: "win",
+                    mvp: "rodyaipoteka",
+                    mvpRating: 1.89,
+
+                    players: [
+                        {
+                            name: "rodyaipoteka",
+                            kills: 21,
+                            deaths: 9,
+                            assists: 4,
+                            rating: 1.89,
+                            adr: 103,
+                            kast: 100,
+                            hs: 33,
+                            impact: 27
+                        },
+                        {
+                            name: "LunarX",
+                            kills: 19,
+                            deaths: 11,
+                            assists: 4,
+                            rating: 1.72,
+                            adr: 115,
+                            kast: 94,
+                            hs: 47,
+                            impact: 24
+                        },
+                        {
+                            name: "QweeZ",
+                            kills: 17,
+                            deaths: 11,
+                            assists: 6,
+                            rating: 1.48,
+                            adr: 101,
+                            kast: 78,
+                            hs: 35,
+                            impact: 22
+                        },
+                        {
+                            name: "Whyallmute",
+                            kills: 12,
+                            deaths: 12,
+                            assists: 5,
+                            rating: 1.16,
+                            adr: 76,
+                            kast: 83,
+                            hs: 67,
+                            impact: 14
+                        },
+                        {
+                            name: "l1nex",
+                            kills: 11,
+                            deaths: 16,
+                            assists: 5,
+                            rating: 0.74,
+                            adr: 58,
+                            kast: 56,
+                            hs: 64,
+                            impact: 13
+                        }
+                    ]
+                },
+
+                /* DUST2 — 16:12 — OVERTIME */
+
+                {
+                    name: "Dust2",
+                    score: "16:12",
+                    outcome: "win",
+                    overtime: true,
+                    mvp: "LunarX",
+                    mvpRating: 1.61,
+
+                    players: [
+                        {
+                            name: "LunarX",
+                            kills: 27,
+                            deaths: 19,
+                            assists: 12,
+                            rating: 1.61,
+                            adr: 121,
+                            kast: 89,
+                            hs: 52,
+                            impact: 25
+                        },
+                        {
+                            name: "Whyallmute",
+                            kills: 30,
+                            deaths: 22,
+                            assists: 6,
+                            rating: 1.52,
+                            adr: 95,
+                            kast: 86,
+                            hs: 43,
+                            impact: 27
+                        },
+                        {
+                            name: "rodyaipoteka",
+                            kills: 23,
+                            deaths: 21,
+                            assists: 7,
+                            rating: 1.23,
+                            adr: 82,
+                            kast: 79,
+                            hs: 17,
+                            impact: 20
+                        },
+                        {
+                            name: "l1nex",
+                            kills: 17,
+                            deaths: 20,
+                            assists: 6,
+                            rating: 1.01,
+                            adr: 65,
+                            kast: 79,
+                            hs: 47,
+                            impact: 14
+                        },
+                        {
+                            name: "QweeZ",
+                            kills: 17,
+                            deaths: 21,
+                            assists: 7,
+                            rating: 0.87,
+                            adr: 60,
+                            kast: 64,
+                            hs: 18,
+                            impact: 14
+                        }
+                    ]
+                },
+
+                /* ANUBIS — 13:6 */
+
+                {
+                    name: "Anubis",
+                    score: "13:6",
+                    outcome: "win",
+                    mvp: "rodyaipoteka",
+                    mvpRating: 1.77,
+
+                    players: [
+                        {
+                            name: "rodyaipoteka",
+                            kills: 23,
+                            deaths: 11,
+                            assists: 3,
+                            rating: 1.77,
+                            adr: 108,
+                            kast: 84,
+                            hs: 13,
+                            impact: 31
+                        },
+                        {
+                            name: "Whyallmute",
+                            kills: 17,
+                            deaths: 11,
+                            assists: 6,
+                            rating: 1.45,
+                            adr: 86,
+                            kast: 84,
+                            hs: 71,
+                            impact: 22
+                        },
+                        {
+                            name: "QweeZ",
+                            kills: 18,
+                            deaths: 15,
+                            assists: 4,
+                            rating: 1.37,
+                            adr: 108,
+                            kast: 74,
+                            hs: 56,
+                            impact: 23
+                        },
+                        {
+                            name: "LunarX",
+                            kills: 11,
+                            deaths: 13,
+                            assists: 4,
+                            rating: 0.99,
+                            adr: 62,
+                            kast: 79,
+                            hs: 45,
+                            impact: 13
+                        },
+                        {
+                            name: "m1racle",
+                            kills: 10,
+                            deaths: 13,
+                            assists: 4,
+                            rating: 0.91,
+                            adr: 61,
+                            kast: 74,
+                            hs: 70,
+                            impact: 11
+                        }
+                    ]
+                }
+            ]
+        },
+
+        /* =====================================
            UNITED — NLK LEAGUE
         ===================================== */
 
@@ -552,7 +787,7 @@ window.VANGUARD_STATISTICS = {
 
                     players: [
                         {
-                            name: "fe1nzz_",
+                            name: "m1racle",
                             kills: 15,
                             deaths: 11,
                             assists: 3,
@@ -563,7 +798,7 @@ window.VANGUARD_STATISTICS = {
                             impact: 36
                         },
                         {
-                            name: "mao_mao",
+                            name: "rodyaipoteka",
                             kills: 12,
                             deaths: 13,
                             assists: 4,
@@ -613,12 +848,12 @@ window.VANGUARD_STATISTICS = {
                     name: "Nuke",
                     score: "10:13",
                     outcome: "loss",
-                    mvp: "fe1nzz_",
+                    mvp: "m1racle",
                     mvpRating: 1.69,
 
                     players: [
                         {
-                            name: "fe1nzz_",
+                            name: "m1racle",
                             kills: 26,
                             deaths: 14,
                             assists: 3,
@@ -651,7 +886,7 @@ window.VANGUARD_STATISTICS = {
                             impact: 16
                         },
                         {
-                            name: "mao_mao",
+                            name: "rodyaipoteka",
                             kills: 9,
                             deaths: 10,
                             assists: 1,
@@ -701,6 +936,7 @@ window.VANGUARD_STATISTICS = {
 
     mapImages: {
         Ancient: "assets/images/maps/ancient.jpg",
+        Dust2: "assets/images/maps/dust2.jpg",
         Mirage: "assets/images/maps/mirage.jpg",
         Nuke: "assets/images/maps/nuke.jpg",
         Anubis: "assets/images/maps/anubis.jpg",
