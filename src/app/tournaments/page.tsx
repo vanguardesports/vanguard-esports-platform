@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import SectionTitle from "@/components/SectionTitle";
+import { achievements } from "@/data/site";
+export const metadata: Metadata = { title: "Tournaments" };
+export default function Tournaments() { return <div className="page-shell"><section className="page-hero"><div className="eyebrow"><i /> COMPETITIVE JOURNEY</div><h1>TOURNAMENT<br/><span>HISTORY.</span></h1><p>Турнирная история и достижения составов Vanguard.</p><div className="page-hero-index">06 / TOURNAMENTS</div></section><section className="section-wrap page-section"><SectionTitle eyebrow="HISTORY & ACHIEVEMENTS" title="OUR MILESTONES"/><div className="timeline timeline-large">{achievements.map((a,i)=><div className="timeline-item" key={a.title}><span className="timeline-num">0{i+1}</span><div><small>{a.date} · {a.team}</small><h3>{a.title}</h3><p>{a.detail}</p></div><span className="timeline-arrow">↗</span></div>)}</div><div className="notice-panel"><b>TO BE CONTINUED.</b><p>Полная турнирная сетка, места и архивы матчей будут дополняться по мере подтверждения результатов.</p></div></section></div>; }
